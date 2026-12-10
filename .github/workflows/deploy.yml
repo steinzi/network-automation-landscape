@@ -15,8 +15,8 @@ jobs:
       image: public.ecr.aws/g6m3a0y9/landscape2
       options: --user root
     steps:
-      - name: Install git
-        run: apk add git
+      - name: Install build dependencies
+        run: apk add git pandoc-cli
 
       - name: Checkout this repository
         uses: actions/checkout@v5
@@ -44,6 +44,9 @@ jobs:
         env:
         # Required by landscape to the build using github data, and I can't have env vars that start with GITHUB_....
           GITHUB_TOKENS: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build research pages
+        run: sh scripts/build-research.sh /tmp/landscape
 
       - name: Commit built landscape to build branch
         run: |

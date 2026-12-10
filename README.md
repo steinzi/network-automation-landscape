@@ -42,7 +42,9 @@ brew install cncf/landscape2/landscape2
 #### build and serve the landscape locally:
 This serves the landscape on `http://127.0.0.1:8000`.
 ```bash
-landscape2 build --data-file data.yml --settings-file settings.yml --guide-file guide.yml --games-file games.yml --logos-path logos --output-dir build && landscape2 serve --landscape-dir build
+landscape2 build --data-file data.yml --settings-file settings.yml --guide-file guide.yml --games-file games.yml --logos-path logos --output-dir build
+sh scripts/build-research.sh build  # requires pandoc
+landscape2 serve --landscape-dir build
 ```
 
 ## Contributing
