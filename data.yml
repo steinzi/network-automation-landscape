@@ -2396,3 +2396,18 @@ categories:
                 - tool
               summary_tags: "mcp, llm, ai, pyats, cisco, natural language, agentic, langgraph, network automation"
               summary_personas: "Network Engineers, AI/ML Engineers, Network Automation Specialists"
+
+      - name: MCP and agent gateways
+        items:
+          - name: agentgateway
+            project: full-open-source
+            description: "Open-source agent gateway that exposes tools from multiple Model Context Protocol (MCP) servers through one endpoint and routes Agent2Agent (A2A) requests to backend agents."
+            homepage_url: https://agentgateway.dev/
+            repo_url: https://github.com/agentgateway/agentgateway
+            logo: agentgateway.svg
+            extra:
+              documentation_url: https://agentgateway.dev/docs/standalone/latest/documentation/about/introduction/
+              summary_use_case: "Give agents a common access point for network automation tools and apply authentication, authorization and traffic policies at the gateway."
+              tag:
+                - tool
+              summary_tags: "agent gateway, MCP, Model Context Protocol, A2A, Agent2Agent, proxy, tool federation"
