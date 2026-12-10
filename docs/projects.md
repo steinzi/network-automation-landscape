@@ -13,6 +13,7 @@
 [backbox](https://backbox.com/) | enterprise |  |  |  |  |  | 0 |  |
 [batfish](https://www.batfish.org/) | full-open-source |  |  |  |  |  | 0 |  |
 [bbmp2kafka](https://github.com/cloudflare/bbmp2kafka) | full-open-source |  |  |  |  |  | 0 |  |
+[cisco meraki mcp server](https://developer.cisco.com/meraki/api-v1/mcp-server/) | full-open-source |  |  |  |  |  | 0 |  |
 [cisco modeling labs](https://www.cisco.com/c/en/us/products/cloud-systems-management/modeling-labs/index.html) | commercial-only |  |  |  |  |  | 0 |  |
 [ciscoconfparse2](https://github.com/mpenning/ciscoconfparse2) | full-open-source | 2026-06-01 | 2026-06-01 |  |  |  | 0 |  |
 [containerlab](https://containerlab.srlinux.dev) | full-open-source |  |  |  |  |  | 0 |  |
@@ -36,6 +37,8 @@
 [grafana](https://grafana.com/) | hybrid |  |  |  |  |  | 0 |  |
 [gufo snmp](https://docs.gufo.rs/products/gufo-snmp/) | full-open-source | 2026-06-01 | 2026-06-01 |  |  |  | 0 |  |
 [hierarchical configuration](https://hier-config.readthedocs.io/en/latest/) | full-open-source |  |  |  |  |  | 0 |  |
+[holmesgpt](https://holmesgpt.dev/) | full-open-source |  |  |  |  |  | 0 |  |
+[hpe marvis ai assistant](https://www.hpe.com/us/en/products/networking/marvis.html) | saas |  |  |  |  |  | 0 |  |
 [ibm concert workflows (previously pliant)](https://www.ibm.com/products/concert/workflows-for-infrastructure-automation) | saas |  |  |  |  |  | 0 |  |
 [ibm sevone](https://www.ibm.com/products/sevone) | enterprise |  |  |  |  |  | 0 |  |
 [icinga](https://icinga.com) | full-open-source |  |  |  |  |  | 0 |  |
@@ -46,6 +49,7 @@
 [jagw](https://jalapeno-api-gateway.github.io/jagw/) | full-open-source |  |  |  |  |  | 0 |  |
 [jalapeno](https://cisco-open.github.io/jalapeno/) | full-open-source |  |  |  |  |  | 0 |  |
 [jq](https://jqlang.github.io/jq/) | full-open-source |  |  |  |  |  | 0 |  |
+[junos mcp server](https://github.com/Juniper/junos-mcp-server) | full-open-source |  |  |  |  |  | 0 |  |
 [junos snapshot administrator](https://github.com/Juniper/jsnapy) | full-open-source |  |  |  |  |  | 0 |  |
 [kentik](https://www.kentik.com/) | saas |  |  |  |  |  | 0 |  |
 [knocknoc](https://knocknoc.io) | free-restrictive |  |  |  |  |  | 0 |  |
@@ -64,6 +68,7 @@
 [netbox community](https://netboxlabs.com) | full-open-source | 2024-05-14 | 2024-05-14 |  |  |  | 0 |  |
 [netbox-mcp-server](https://github.com/netboxlabs/netbox-mcp-server) | full-open-source | 2026-06-01 | 2026-06-01 |  |  |  | 0 |  |
 [netbrain](https://www.netbraintech.com/) | enterprise |  |  |  |  |  | 0 |  |
+[netclaw](https://github.com/automateyournetwork/netclaw) | full-open-source |  |  |  |  |  | 0 |  |
 [netconan](https://github.com/intentionet/netconan) | full-open-source |  |  |  |  |  | 0 |  |
 [netdisco](http://netdisco.org) | full-open-source |  |  |  |  |  | 0 |  |
 [netlab](https://netlab.tools/) | full-open-source |  |  |  |  |  | 0 |  |
@@ -72,6 +77,7 @@
 [netos fabric](https://netos.io) | enterprise |  |  |  |  |  | 0 |  |
 [netos netops](https://docs.netos.io/books/1-semaphore-netops) | full-open-source |  |  |  |  |  | 0 |  |
 [netpicker](https://netpicker.io) | freemium |  |  |  |  |  | 0 |  |
+[netpilot](https://www.netpilot.io/) | freemium |  |  |  |  |  | 0 |  |
 [netrasp](https://github.com/networklore/netrasp) | full-open-source |  |  |  |  |  | 0 |  |
 [netutils](https://netutils.readthedocs.io/en/latest/) | full-open-source |  |  |  |  |  | 0 |  |
 [nokia event-driven automation (eda)](https://www.nokia.com/data-center-networks/data-center-fabric/event-driven-automation/) | enterprise |  |  |  |  |  | 0 |  |
@@ -110,6 +116,7 @@
 [scalr](https://www.scalr.com/) | freemium |  |  |  |  |  | 0 |  |
 [scrapli](https://github.com/carlmontanari/scrapli) | full-open-source |  |  |  |  |  | 0 |  |
 [scrapligo](https://github.com/scrapli/scrapligo) | full-open-source |  |  |  |  |  | 0 |  |
+[selector foundry](https://www.selector.ai/agentic-netops/) | enterprise |  |  |  |  |  | 0 |  |
 [semaphore ui](https://semaphoreui.com) | full-open-source |  |  |  |  |  | 0 |  |
 [serviceradar](https://serviceradar.cloud) | full-open-source |  |  |  |  |  | 0 |  |
 [serviceradar](https://serviceradar.cloud) | full-open-source |  |  |  |  |  | 0 |  |
