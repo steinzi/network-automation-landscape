@@ -11,6 +11,10 @@ This is a collection of resources for network automation. It is a work in progre
 The resources are organized into the following categories:
 TODO
 
+## Research
+
+The December 2026 tooling gap review identifies 50 candidates for the landscape and recommends 12 to add first. [Read the research report](docs/tooling-gap-review-2026-12.md).
+
 # For Developers 
 
 This is just a landscape generated with [cncf/landscape2](https://github.com/cncf/landscape2).
