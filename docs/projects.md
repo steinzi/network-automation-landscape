@@ -2,6 +2,7 @@
 
 | **project_name** | **maturity** | **accepted_date** | **sandbox_date** | **incubating_date** | **graduated_date** | **archived_date** | **num_security_audits** | **last_security_audit_date** |
 | :--------------- | :----------: | :---------------: | :--------------: | :-----------------: | :----------------: | :---------------: | :---------------------: | :--------------------------: |
+[agentgateway](https://agentgateway.dev/) | full-open-source |  |  |  |  |  | 0 |  |
 [ansible](https://www.ansible.com) | full-open-source |  |  |  |  |  | 0 |  |
 [ansible-lint](https://ansible.readthedocs.io/projects/lint/) | full-open-source | 2026-06-01 | 2026-06-01 |  |  |  | 0 |  |
 [anta](https://anta.arista.com/stable/) | full-open-source |  |  |  |  |  | 0 |  |

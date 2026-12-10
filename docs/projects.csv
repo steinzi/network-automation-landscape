@@ -1,4 +1,5 @@
 project_name,maturity,tag,accepted_date,sandbox_date,incubating_date,graduated_date,archived_date,num_security_audits,last_security_audit_date
+agentgateway,full-open-source,tool,,,,,,0,
 ansible,full-open-source,executor,,,,,,0,
 ansible-lint,full-open-source,tool,2026-06-01,2026-06-01,,,,0,
 anta,full-open-source,observability,,,,,,0,
