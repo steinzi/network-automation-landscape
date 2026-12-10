@@ -103,16 +103,29 @@ categories:
         items:
           - name: Forward Networks
             project: enterprise
-            description: Forward Networks' flagship software, Forward Enterprise, delivers the best digital twin technology to the world's largest networks.
+            description: "Forward Enterprise builds a digital twin for network assurance and verification. Its Forward AI assistant answers questions about reachability, routing behavior and configuration drift using the modeled network."
             homepage_url: https://forwardnetworks.com
             logo: forwardnetworks.png
             extra:
-              summary_use_case: "Network assurance, verification, troubleshooting"
+              documentation_url: https://www.forwardnetworks.com/ai/
+              summary_use_case: "Ask Forward AI whether two endpoints can communicate and inspect the routing or configuration evidence in the digital twin."
               summary_integration: "Netbox"
               summary_business_use_case: "Network verification and troubleshooting for brownfield networks"
               tag: 
                 - observability
-              summary_tags: "network assurance, network verification, network troubleshooting"
+              summary_tags: "network assurance, network verification, network troubleshooting, Forward AI, Forward Enterprise, digital twin, reachability, configuration drift"
+
+          - name: HPE Marvis AI Assistant
+            project: saas
+            description: "Uses Mist network telemetry to explain client connection failures and identify the affected WLANs or access points."
+            homepage_url: https://www.hpe.com/us/en/products/networking/marvis.html
+            logo: hpe-marvis.svg
+            extra:
+              documentation_url: https://networkingdocs.hpe.com/documentation/us/en/software/mist/mist-aiops/topics/topic-map/troubleshoot-connectivity-issues-with-marvis.html
+              summary_use_case: "Start with a client hostname and inspect the DHCP or RADIUS events behind a failed connection. Requires the relevant Mist Assurance and per-device Marvis subscriptions."
+              tag:
+                - observability
+              summary_tags: "HPE, Juniper Mist, Marvis, AI, DHCP, RADIUS, wireless assurance, client troubleshooting"
 
           - name: NetBrain
             project: enterprise
@@ -254,18 +267,17 @@ categories:
 
           - name: Netpicker
             project: freemium
-            description: Test the design, security and compliance of your network, A Python-based testing platform for your network
+            description: "Tests network design, security and configuration compliance with Python. The built-in Netpicker AI Agent drafts pytest rules from an operator's description for review."
             homepage_url: https://netpicker.io
             logo: netpicker.png
             extra:
               tag: 
                 - observability
-              summary_tags: "network testing, device_backup, change-validation, compliance, configuration security"
-              summary_use_case: "[free 10 device Shenanigans licence] Network configuration testing, Configuration backups and compliance with a hardening config and security angle. Needs 3rd party discovery tool or manual add devices"
+              summary_tags: "network testing, device_backup, change-validation, compliance, configuration security, Netpicker AI Agent, pytest"
+              summary_use_case: "Back up device configurations, describe a hardening requirement to the Netpicker AI Agent, and review the generated test before running it against device data."
               summary_integration: "Netbox, Slurpit"
               summary_business_use_case: "Enhances network security and compliance while reducing manual configuration errors"
-              # bad url on site
-              documentation_url: https://netpicker.io/documentation/
+              documentation_url: https://netpicker.io/ai-network-automation/
               summary_release_rate: "Regularly updated"
               summary_personas: "Network Engineers, Security Analysts, Compliance Officers"
 
@@ -428,6 +440,31 @@ categories:
       # TODO: Figure out better names and layout for this section
       - name: Observability
         items:
+          - name: Selector Foundry
+            project: enterprise
+            description: "Investigates network incidents using correlated telemetry, topology and configuration history. Operators use Rosetta, the successor to Selector Copilot, to follow an alert back to the underlying change."
+            homepage_url: https://www.selector.ai/agentic-netops/
+            logo: selector-foundry.svg
+            extra:
+              documentation_url: https://www.selector.ai/resource/demo-selector-foundry-agentic-netops/
+              summary_use_case: "Trace a flapping BGP peer to a configuration change, then check a proposed fix and its impact on applications."
+              tag:
+                - observability
+              summary_tags: "Selector AI, Rosetta, Selector Copilot, BGP, telemetry, configuration validation, root cause analysis"
+
+          - name: HolmesGPT
+            project: full-open-source
+            description: "Open-source AI assistant for incident investigation. Its Cilium and Hubble integrations use Kubernetes endpoint state and flow records to explain DNS failures, unreachable services and policy drops."
+            homepage_url: https://holmesgpt.dev/
+            repo_url: https://github.com/HolmesGPT/holmesgpt
+            logo: holmesgpt.png
+            extra:
+              documentation_url: https://github.com/HolmesGPT/holmesgpt/blob/0.49.0/docs/data-sources/builtin-toolsets/cilium.md
+              summary_use_case: "Use the Holmes CLI to inspect service backends and Cilium policy decisions. With Hubble enabled, inspect the flow records for a dropped connection."
+              tag:
+                - observability
+              summary_tags: "AI, Kubernetes, Cilium, Hubble, DNS, network policy, flow telemetry, troubleshooting"
+
           - name: IBM SevOne
             project: enterprise
             description: IBM SevOne provides comprehensive visibility into hybrid networks by collecting and analyzing multivendor performance data from physical, virtual, and software-defined infrastructure
@@ -870,6 +907,18 @@ categories:
     subcategories:
       - name: Network virtualization platforms
         items:
+          - name: NetPilot
+            project: freemium
+            description: "Builds a multivendor network lab from a plain-language description or sanitized configurations. Operators can rehearse routing changes on virtual devices running the relevant network operating systems."
+            homepage_url: https://www.netpilot.io/
+            logo: netpilot.svg
+            extra:
+              documentation_url: https://www.netpilot.io/network-change-validation
+              summary_use_case: "Compare BGP neighbors, routes and reachability before and after a proposed change. Some commercial network OS images must be supplied by the operator."
+              tag:
+                - lab
+              summary_tags: "AI, network emulation, pre-change validation, BGP, multivendor, change rehearsal"
+
           - name: eve-ng
             project: freemium
             description: EVE-NG is a network emulator that supports virtualized network environments.
@@ -2368,6 +2417,32 @@ categories:
     subcategories:
       - name: MCP Servers
         items:
+          - name: Junos MCP Server
+            project: full-open-source
+            description: "Connects an AI client to Junos devices through PyEZ and NETCONF to inspect operational state, preview a candidate configuration diff and run a device-side commit check."
+            homepage_url: https://github.com/Juniper/junos-mcp-server
+            repo_url: https://github.com/Juniper/junos-mcp-server
+            logo: junos-mcp.png
+            extra:
+              documentation_url: https://github.com/Juniper/junos-mcp-server#readme
+              summary_use_case: "Dry-run a change on a Junos device and review the diff. When applying a change, a timed confirmed commit allows the device to roll back if confirmation never arrives."
+              tag:
+                - tool
+              summary_tags: "Juniper, Junos MCP Server, Model Context Protocol, AI, PyEZ, NETCONF, configuration validation, dry run"
+
+          - name: Cisco Meraki MCP Server
+            project: full-open-source
+            description: "Connects an external AI client to read-only operations in the Meraki Dashboard API for wireless, switching and branch WAN troubleshooting."
+            homepage_url: https://developer.cisco.com/meraki/api-v1/mcp-server/
+            repo_url: https://github.com/CiscoDevNet/cisco-meraki-mcp-official
+            logo: cisco-meraki-mcp.png
+            extra:
+              documentation_url: https://developer.cisco.com/meraki/api-v1/mcp-server/
+              summary_use_case: "Compare branch uplink loss and latency, or identify switch ports with repeated link flaps. The self-hosted connector is Apache-2.0 and requires access to the Meraki Dashboard API."
+              tag:
+                - tool
+              summary_tags: "Cisco Meraki, MCP, Model Context Protocol, AI, Dashboard API, WAN, wireless, switch ports, troubleshooting"
+
           - name: netbox-mcp-server
             project: full-open-source
             description: "netbox-mcp-server is a read-only Model Context Protocol (MCP) server for NetBox published by NetBoxLabs, enabling LLM clients to query NetBox network data through natural language."
@@ -2396,6 +2471,21 @@ categories:
                 - tool
               summary_tags: "mcp, llm, ai, pyats, cisco, natural language, agentic, langgraph, network automation"
               summary_personas: "Network Engineers, AI/ML Engineers, Network Automation Specialists"
+
+      - name: Network operations agents
+        items:
+          - name: NetClaw
+            project: full-open-source
+            description: "Network engineering AI agent that collects multivendor device evidence and runs validation through configured integrations such as pyATS, ANTA, Batfish and SuzieQ."
+            homepage_url: https://github.com/automateyournetwork/netclaw
+            repo_url: https://github.com/automateyournetwork/netclaw
+            logo: netclaw.png
+            extra:
+              documentation_url: https://github.com/automateyournetwork/netclaw/blob/main/docs/MCP-TASKS.md
+              summary_use_case: "Collect interface state and reachability evidence, then use the installed validation tools to check a proposed or completed network change."
+              tag:
+                - tool
+              summary_tags: "AI agent, network operations, MCP, pyATS, ANTA, Batfish, SuzieQ, validation, troubleshooting"
 
       - name: MCP and agent gateways
         items:
