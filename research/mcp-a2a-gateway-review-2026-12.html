@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>MCP and A2A infrastructure for network automation</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 68em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+</head>
+<body>
+<p><a href="../">Network Automation Landscape</a></p>
+<h1 id="mcp-and-a2a-infrastructure-for-network-automation">MCP and A2A
+infrastructure for network automation</h1>
+<p>10 December 2026 · Companion research to the <a
+href="tooling-gap-review-2026-12.html">network automation tooling gap
+review</a></p>
+<p><strong>IBM ContextForge and Bifrost are the closest open-source
+additions to agentgateway.</strong> Kong AI Gateway offers a commercial
+comparison. ToolHive covers the Kubernetes operator workflow for MCP.
+AGNTCY Agent Directory Service has the strongest network-specific
+example in this review. Those five additions, alongside the two projects
+already proposed in PR #70, would give the landscape distinct entries
+for routing, protocol bridging, hosting and discovery. <a
+href="https://github.com/steinzi/network-automation-landscape/blob/9d35ea205805fbd7373ce259c5b877876419cfc9/data.yml">Existing
+AI catalog</a> · <a
+href="https://github.com/steinzi/network-automation-landscape/pull/70">PR
+#70</a></p>
+<p>In a network change review, an agent might <strong>call an MCP
+tool</strong> to retrieve a device record from NetBox, <strong>delegate
+an A2A task</strong> to a validation agent, and <strong>use a
+directory</strong> to find an agent that advertises the required skill.
+An A2A Agent Card describes how to reach an agent and what it can do. A
+directory can return that card while all subsequent traffic goes
+directly to the agent. <a
+href="https://github.com/a2aproject/A2A/blob/main/docs/topics/a2a-and-mcp.md">A2A
+project’s protocol comparison</a> · <a
+href="https://github.com/a2aproject/A2A/blob/main/docs/specification.md">A2A
+specification</a> · <a
+href="https://github.com/netboxlabs/netbox-mcp-server">NetBox MCP
+server</a></p>
+<h2 id="projects-already-proposed">Projects already proposed</h2>
+<table>
+<thead>
+<tr>
+<th>Project</th>
+<th>What its upstream documentation establishes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>agentgateway</strong></td>
+<td>A self-hosted data plane that federates multiple MCP backends behind
+one endpoint. Its A2A walkthrough retrieves an Agent Card and sends a
+message through the proxy. It runs standalone or on Kubernetes. This is
+the reference point for dual-protocol routing. <a
+href="https://agentgateway.dev/docs/standalone/latest/documentation/about/introduction/">MCP
+and deployment</a> · <a
+href="https://agentgateway.dev/docs/standalone/latest/documentation/agent/a2a/">A2A
+walkthrough</a></td>
+</tr>
+<tr>
+<td><strong>Obot</strong></td>
+<td>Hosts and proxies MCP servers, exposes virtual MCP endpoints, and
+applies per-user tool grants and filters. Its request-flow documentation
+establishes MCP coverage. Native A2A routing remains unverified for this
+card. The source for all editions is MIT-licensed, with commercial
+entitlements controlled by license keys. <a
+href="https://docs.obot.ai/architecture/request-flows/">Request
+flows</a> · <a
+href="https://docs.obot.ai/functionality/mcp-servers/">Virtual MCP
+servers</a> · <a
+href="https://docs.obot.ai/enterprise/overview/">Editions</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="five-additions-to-prioritize">Five additions to prioritize</h2>
+<table>
+<thead>
+<tr>
+<th>Project</th>
+<th>What to put on the card</th>
+<th>Why a network operator would look for it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>IBM ContextForge</strong></td>
+<td>Self-hosted MCP federation, A2A proxy and A2A-to-MCP bridge. A
+registered external agent can appear as a tool to an MCP client. A
+native A2A client can use a JSON-RPC passthrough endpoint.</td>
+<td>Teams can make a validation agent available to an existing MCP
+client while preserving an A2A interface for peer agents. Check the
+addresses advertised in the Agent Card when designing the request path.
+<a href="https://ibm.github.io/mcp-context-forge/latest/">Federation</a>
+· <a
+href="https://ibm.github.io/mcp-context-forge/latest/using/agents/a2a/">A2A
+integration and call modes</a></td>
+</tr>
+<tr>
+<td><strong>Bifrost</strong></td>
+<td>Open-source gateway with MCP tool aggregation and an A2A agent
+proxy. Its v2.3.0 release documents registering upstream agents by card
+URL, serving their cards through Bifrost, and routing JSON-RPC,
+streaming and REST requests. Agent RBAC and access profiles are
+enterprise features.</td>
+<td>One gateway can expose inventory tools and independently deployed
+agents. The release notes identify the version in which A2A actually
+shipped. <a
+href="https://github.com/maximhq/bifrost/releases/tag/transports%2Fv2.3.0">A2A
+release</a> · <a
+href="https://docs.getbifrost.ai/features/mcp/overview">MCP
+documentation</a> · <a
+href="https://www.getmaxim.ai/agent-gateway">Edition boundaries</a></td>
+</tr>
+<tr>
+<td><strong>Kong AI Gateway</strong></td>
+<td>Proxies MCP servers or maps existing APIs into MCP tools. Its A2A
+proxy rewrites Agent Card URLs, routes protocol traffic and records task
+telemetry. Kong documents the A2A plugin as an AI Gateway Enterprise
+feature.</td>
+<td>An API-platform team can put both protocols under its existing
+gateway policies. The upstream agent retains ownership of task
+execution. <a
+href="https://developer.konghq.com/ai-gateway/configure-on-prem/">MCP
+and A2A configuration</a> · <a
+href="https://developer.konghq.com/plugins/ai-a2a-proxy/">A2A plugin and
+license</a></td>
+</tr>
+<tr>
+<td><strong>ToolHive</strong></td>
+<td>Kubernetes operator that deploys MCP servers, proxies remote MCP
+endpoints and combines selected backends into a
+<code>VirtualMCPServer</code>. Its operator guide documents MCP server
+lifecycle and aggregation.</td>
+<td>A platform team can define and operate a shared set of network tools
+as Kubernetes resources. Use the MCP capability label. Native A2A
+routing remains unverified. <a
+href="https://docs.stacklok.com/toolhive/guides-k8s">Operator and
+resource types</a></td>
+</tr>
+<tr>
+<td><strong>AGNTCY Agent Directory Service</strong></td>
+<td>Discovers labeled workloads and resolves their A2A Agent Cards. Its
+directory supports discovery by skills and attributes across directory
+servers. Suggested placement is <strong>Agent discovery and
+registries</strong>.</td>
+<td>Cisco Outshift and ServiceNow demonstrated network change
+verification using the directory, a CMDB and a network digital twin.
+This gives readers a documented NetOps use case for discovery. The
+published example is a reference demonstration. <a
+href="https://docs.agntcy.org/dir/runtime/">Runtime discovery</a> · <a
+href="https://dir.agntcy.org/">Directory architecture</a> · <a
+href="https://outshift.cisco.com/case-studies/servicenow-outshift-federate-ai-discovery">Network
+change example</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="other-verified-candidates">Other verified candidates</h2>
+<table>
+<thead>
+<tr>
+<th>Project</th>
+<th>Verified behavior and placement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>WSO2 API Platform AI Gateway</strong></td>
+<td>Defines separate MCP and A2A proxy resources. Its A2A proxy rewrites
+the Agent Card addresses for transports it exposes and can apply
+policies to individual operations. Other advertised transports may still
+point at the upstream. A further choice for teams that already run an
+API-management platform. <a
+href="https://wso2.github.io/docs-api-platform/ai-gateway/2026.10.0/overview/">Gateway
+overview</a> · <a
+href="https://wso2.github.io/docs-api-platform/cloud/ai-workspace/agent-proxies/agent-card/">Agent
+Card rewriting</a></td>
+</tr>
+<tr>
+<td><strong>Gravitee Agent Mesh</strong></td>
+<td>Includes a gateway, catalog and tool server. The dedicated A2A Proxy
+API supports request and response flows and requires APIM 4.11 or later
+with the Enterprise AI Agent Management pack. The MCP side can expose
+API operations as tools. Treat the components as one product family. <a
+href="https://documentation.gravitee.io/apim/4.8/agent-mesh">Agent
+Mesh</a> · <a
+href="https://documentation.gravitee.io/apim/create-and-configure-apis/gravitee-api-definitions/a2a-proxy-api-type">A2A
+Proxy and entitlement</a></td>
+</tr>
+<tr>
+<td><strong>Azure API Management</strong></td>
+<td>Imports an existing Agent Card, rewrites its hostname and mediates
+A2A JSON-RPC calls. It also exposes selected REST operations as MCP
+tools. Azure’s imported A2A card advertises JSON-RPC and removes other
+interfaces. Microsoft announced general availability of the A2A
+capability. <a
+href="https://learn.microsoft.com/azure/api-management/agent-to-agent-api">A2A
+import</a> · <a
+href="https://learn.microsoft.com/azure/api-management/export-rest-mcp-server">MCP
+export</a> · <a
+href="https://techcommunity.microsoft.com/blog/IntegrationsonAzureBlog/new-ai-gateway-capabilities-in-azure-api-management/4524604">GA
+announcement</a></td>
+</tr>
+<tr>
+<td><strong>Google Cloud Agent Gateway</strong></td>
+<td>For Gemini Enterprise, governs outbound requests to registry-listed
+MCP servers and A2A agents. Coverage and release stage depend on the
+runtime and deployment model. Include the vendor in the display name.
+Google Cloud Agent Registry is the companion discovery service. <a
+href="https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/gateways/agent-gateway-overview">Gateway
+by runtime</a> · <a
+href="https://docs.cloud.google.com/agent-registry/a2a-protocol">Registry
+handling of Agent Cards</a></td>
+</tr>
+<tr>
+<td><strong>MCP Gateway &amp; Registry</strong>
+(<code>agentic-community</code>)</td>
+<td>Combines MCP gateway functions with A2A registration. The default
+discovery path returns the agent address and clients call it directly.
+Optional reverse-proxy mode routes A2A requests through the gateway.
+This setting materially changes where policy can be enforced. <a
+href="https://github.com/agentic-community/mcp-gateway-registry/blob/main/docs/gateway.md">Gateway
+design</a> · <a
+href="https://github.com/agentic-community/mcp-gateway-registry/blob/main/docs/a2a.md">A2A
+routing modes</a></td>
+</tr>
+<tr>
+<td><strong>Inference Gateway</strong></td>
+<td>Offers an opt-in A2A relay and a client-facing MCP endpoint that
+aggregates backend tools. Upstream documents a narrow MCP surface for
+discovery, tool listing and calls, with a specific supported protocol
+revision. Check that revision against the client before choosing it for
+a lab. <a
+href="https://github.com/inference-gateway/inference-gateway">Project
+and endpoint reference</a></td>
+</tr>
+<tr>
+<td><strong>Docker MCP Gateway</strong></td>
+<td>Runs containerized MCP servers and manages tool profiles,
+credentials and routing. Available through Docker Desktop or as a Docker
+Engine CLI plugin. Docker documents A2A serving in its separate Docker
+Agent runtime. <a
+href="https://docs.docker.com/ai/mcp-catalog-and-toolkit/mcp-gateway">MCP
+Gateway</a> · <a
+href="https://docs.docker.com/ai/docker-agent/features/a2a/">Docker
+Agent A2A</a></td>
+</tr>
+<tr>
+<td><strong>Solace Agent Mesh</strong></td>
+<td>Its A2A proxy retrieves external Agent Cards and bridges HTTPS
+interactions and responses onto an event broker. Agents in the mesh can
+consume MCP tools. Useful for operators evaluating an event-driven
+orchestration platform. <a
+href="https://docs.solace.com/Agent-Mesh/Framework/building/external-agents/index.htm">External
+A2A agents</a> · <a
+href="https://docs.solace.com/Agent-Mesh/Framework/building/tools.htm">MCP
+tool integration</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="catalog-decisions">Catalog decisions</h2>
+<ol type="1">
+<li><strong>Extend the existing AI Ecosystem category.</strong> Keep its
+MCP Servers section for endpoints such as NetBox MCP and MCPyATS. Put
+agentgateway, Obot and comparable proxies in <strong>MCP and agent
+gateways</strong>. Use explicit capability tags for MCP federation, A2A
+proxying and A2A-to-MCP bridging. PR #70 currently proposes a second
+top-level AI category. <a
+href="https://github.com/steinzi/network-automation-landscape/blob/9d35ea205805fbd7373ce259c5b877876419cfc9/data.yml">Catalog</a>
+· <a
+href="https://github.com/steinzi/network-automation-landscape/pull/70">PR
+#70</a></li>
+<li><strong>Make discovery searchable on its own.</strong> An A2A-aware
+directory can publish agent endpoints without seeing subsequent tasks.
+The AGNTCY directory and the optional proxy setting in MCP Gateway &amp;
+Registry illustrate how different the resulting traffic paths are. <a
+href="https://dir.agntcy.org/">AGNTCY directory</a> · <a
+href="https://github.com/agentic-community/mcp-gateway-registry/blob/main/docs/a2a.md">Proxy
+modes</a></li>
+<li><strong>Record the depth of A2A support.</strong> Amazon Bedrock
+AgentCore Gateway, for example, aggregates MCP targets but forwards
+traffic to an A2A service configured as an HTTP target without protocol
+translation. Agent Router, formerly Envoy AI Gateway, documents a basic
+HTTP-routing approach to A2A in its development guide, with Agent Card
+rewriting and method-level authorization listed as limitations. Both
+cases warrant more precise wording than a generic “supports A2A” badge.
+<a
+href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway-core-concepts.html">AWS
+gateway targets</a> · <a
+href="https://github.com/theagentrouter/agent-router">Agent Router
+naming</a> · <a
+href="https://theagentrouter.ai/docs/next/capabilities/a2a/">Agent
+Router development guide</a></li>
+<li><strong>Check lifecycle before adding older MCP lists.</strong> The
+original MetaMCP repository was archived on 12 November 2026. Keep any
+historical reference tied to that upstream identity. <a
+href="https://github.com/metatool-ai/metamcp">Maintainer
+archive</a></li>
+</ol>
+<p>Findings are based on upstream protocol documentation, product
+guides, releases and repository history. “Unverified” means the reviewed
+gateway documentation did not establish native A2A routing. The
+comparison does not include hands-on interoperability tests.</p>
+</body>
+</html>
