@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>A network operator’s field guide to automation tools</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 68em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+  </style>
+</head>
+<body>
+<p><a href="../">Network Automation Landscape</a></p>
+<h1 id="a-network-operators-field-guide-to-automation-tools">A network
+operator’s field guide to automation tools</h1>
+<p><em>December 2026</em></p>
+<p>A BGP table can have four active rows and only two established peers.
+A configuration diff can flag a harmless change in VLAN order while
+hiding a consequential change in ACL order. Both are questions an
+operator can answer from saved files. Start with the three recipes
+below, or use the tables to find a tool by the job at hand. Each tool
+name opens its Explore card. The last column links to the upstream
+documentation or implementation behind the example.</p>
+<h2 id="three-recipes-with-known-results">Three recipes with known
+results</h2>
+<h3 id="count-peers-in-a-suzieq-snapshot-with-duckdb">Count peers in a
+SuzieQ snapshot with DuckDB</h3>
+<p>Save the <a
+href="https://raw.githubusercontent.com/netenglabs/suzieq/3d3856db2d252766ccdd2eb4688ed2d7404bcbca/tests/data/parquet/bgp/sqvers=2.0/namespace=dual-bgp/hostname=leaf01/d2b5edfee5ed44e58fde0e0bbb8d1cc9.parquet">leaf01
+Parquet fixture</a> as <code>leaf01.parquet</code>. It contains one
+device, VRF and timestamp, with one active row per peer and address
+family. Run the SQL in DuckDB from the directory containing the file. <a
+href="https://duckdb.org/docs/2.0/data/parquet/overview.html">DuckDB
+Parquet reader</a></p>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> peer, state,</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>       string_agg(afi <span class="op">||</span> <span class="st">&#39;/&#39;</span> <span class="op">||</span> safi, <span class="st">&#39;, &#39;</span> <span class="kw">ORDER</span> <span class="kw">BY</span> afi, safi) <span class="kw">AS</span> families</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> read_parquet(<span class="st">&#39;leaf01.parquet&#39;</span>)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> active</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="kw">GROUP</span> <span class="kw">BY</span> peer, state</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="kw">ORDER</span> <span class="kw">BY</span> peer;</span></code></pre></div>
+<p>The fixture yields two established peers, <code>swp1</code> and
+<code>swp2</code>. Each appears with both IPv4 unicast and IPv6 unicast.
+For a fleet, select the snapshot time first and include namespace,
+hostname and VRF in the grouping key so that repeated peer names stay
+distinct.</p>
+<h3
+id="summarize-an-mrt-update-file-with-bgpkit-parser-and-duckdb">Summarize
+an MRT update file with BGPKIT Parser and DuckDB</h3>
+<p>Save the <a
+href="https://raw.githubusercontent.com/bgpkit/bgpkit-parser/v0.25.0/examples/local_only/updates.bz2">raw
+BGPKIT fixture</a> as <code>updates.bz2</code>. Export one JSON record
+per BGP element, then run the SQL in the same directory. This exercise
+uses a saved file and requires no collector account. <a
+href="https://bgpkit.com/tools/parser">BGPKIT Parser</a> · <a
+href="https://duckdb.org/docs/stable/data/json/loading_json">DuckDB JSON
+reader</a></p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">bgpkit-parser</span> <span class="at">--format</span> json updates.bz2 <span class="op">&gt;</span> elements.ndjson</span></code></pre></div>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> <span class="fu">count</span>(<span class="op">*</span>) <span class="kw">AS</span> elements,</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>       <span class="fu">count</span>(<span class="kw">DISTINCT</span> prefix) <span class="kw">AS</span> prefixes,</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>       <span class="fu">count</span>(<span class="op">*</span>) <span class="kw">FILTER</span> (<span class="kw">WHERE</span> <span class="kw">type</span> <span class="op">=</span> <span class="st">&#39;ANNOUNCE&#39;</span>) <span class="kw">AS</span> announcements,</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>       <span class="fu">count</span>(<span class="op">*</span>) <span class="kw">FILTER</span> (<span class="kw">WHERE</span> <span class="kw">type</span> <span class="op">=</span> <span class="st">&#39;WITHDRAW&#39;</span>) <span class="kw">AS</span> withdrawals</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> read_json_auto(<span class="st">&#39;elements.ndjson&#39;</span>);</span></code></pre></div>
+<p>The file contains 268 elements across 36 prefixes, with 159
+announcements and 109 withdrawals. These are observations at the
+collector that wrote this file. To investigate a particular prefix, keep
+the peer and time visible when comparing it with another collector. The
+BGPKIT DuckDB extension can also read an MRT file directly. <a
+href="https://bgpkit.com/duckdb/">Native integration</a></p>
+<h3 id="turn-a-saved-dns-answer-into-csv-with-jc-jq-and-miller">Turn a
+saved DNS answer into CSV with jc, jq and Miller</h3>
+<p>Save the following synthetic <code>dig</code> response as
+<code>dig-answer.txt</code>. The command beneath it extracts the fields
+needed for a ticket while retaining a row for each answer. <a
+href="https://kellyjonbrazil.github.io/jc/docs/parsers/dig.html">jc dig
+parser</a> · <a
+href="https://miller.readthedocs.io/en/latest/reference-verbs/#cut">Miller
+field selection</a></p>
+<pre class="text"><code>;; Got answer:
+;; -&gt;&gt;HEADER&lt;&lt;- opcode: QUERY, status: NOERROR, id: 42
+;; flags: qr aa rd; QUERY: 1, ANSWER: 2, AUTHORITY: 0, ADDITIONAL: 0
+
+;; QUESTION SECTION:
+;edge.example.          IN      ANY
+
+;; ANSWER SECTION:
+edge.example.   300     IN      A       192.0.2.10
+edge.example.   300     IN      AAAA    2001:db8::10</code></pre>
+<div class="sourceCode" id="cb5"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="ex">jc</span> <span class="at">--dig</span> <span class="op">&lt;</span> dig-answer.txt <span class="kw">|</span> <span class="ex">jq</span> <span class="at">-c</span> <span class="st">&#39;.[].answer[]&#39;</span> <span class="kw">|</span> <span class="ex">mlr</span> <span class="at">--ijsonl</span> <span class="at">--ocsv</span> cut <span class="at">-o</span> <span class="at">-f</span> name,type,ttl,data</span></code></pre></div>
+<p>Expect two data rows for <code>edge.example.</code>, one for each
+address family, both with a TTL of 300 seconds.</p>
+<h2 id="work-with-saved-data-change-inputs-and-secrets">Work with saved
+data, change inputs and secrets</h2>
+<table>
+<thead>
+<tr>
+<th>Explore card</th>
+<th>When to use it</th>
+<th>Upstream evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a
+href="https://steinzi.com/network-automation-landscape/?item=automation-tooling--data-processing-tools--duckdb">DuckDB</a></td>
+<td>Join a Parquet BGP snapshot with a CSV inventory, or count distinct
+peers without loading a shared database.</td>
+<td><a
+href="https://duckdb.org/docs/2.0/data/parquet/overview.html">Query
+Parquet</a></td>
+</tr>
+<tr>
+<td><a
+href="https://steinzi.com/network-automation-landscape/?item=automation-tooling--data-processing-tools--jd">jd</a></td>
+<td>Compare two structured configurations. Treat allowed VLANs as a set
+at one path and preserve sequence at the ACL path so rule reordering
+appears in the diff.</td>
+<td><a
+href="https://github.com/josephburnett/jd#pathoptions-targeted-comparison-options">Path-specific
+comparison</a></td>
+</tr>
+<tr>
+<td><a
+href="https://steinzi.com/network-automation-landscape/?item=automation-tooling--data-processing-tools--jc">jc</a></td>
+<td>Turn saved output from a supported command such as <code>dig</code>
+into records a script can read. Choose the parser matching the command
+that produced the file.</td>
+<td><a
+href="https://kellyjonbrazil.github.io/jc/docs/parsers/dig.html">dig
+parser</a></td>
+</tr>
+<tr>
+<td><a
+href="https://steinzi.com/network-automation-landscape/?item=automation-tooling--data-processing-tools--miller">Miller</a></td>
+<td>Join circuit CSVs on their normalized circuit IDs or emit just the
+fields a ticket needs. The command-line executable is
+<code>mlr</code>.</td>
+<td><a href="https://miller.readthedocs.io/en/latest/10min/">Worked
+examples</a></td>
+</tr>
+<tr>
+<td><a
+href="https://steinzi.com/network-automation-landscape/?item=automation-tooling--data-processing-tools--visidata">VisiData</a></td>
+<td>Interactively join a carrier spreadsheet with internal circuit
+inventory and inspect the unmatched rows in the terminal.</td>
+<td><a href="https://www.visidata.org/docs/join/">Joining
+sheets</a></td>
+</tr>
+<tr>
+<td><a
+href="https://steinzi.com/network-automation-landscape/?item=automation-tooling--data-processing-tools--clickhouse">ClickHouse</a></td>
+<td>Give several engineers a shared query service for flow history.
+Decide which fields and sample rates to retain before aggregating
+traffic.</td>
+<td><a href="https://github.com/akvorado/akvorado">Akvorado flow
+architecture</a> · <a
+href="https://blog.cloudflare.com/building-network-analytics-v2/">Network
+analytics implementation</a></td>
+</tr>
+<tr>
+<td><a
+href="https://steinzi.com/network-automation-landscape/?item=reporting-insights--business-intelligence--datasette">Datasette</a></td>
+<td>Give the incident team a searchable SQLite inventory snapshot with a
+JSON API. Set the permissions for the people who should see it.</td>
+<td><a href="https://docs.datasette.io/en/stable/json_api.html">JSON
+API</a> · <a
+href="https://docs.datasette.io/en/stable/authentication.html">Permissions</a></td>
+</tr>
+<tr>
+<td><a
+href="https://steinzi.com/network-automation-landscape/?item=automation-tooling--configuration-and-api-validation--check-jsonschema">check-jsonschema</a></td>
+<td>Catch an unknown topology key before starting Containerlab by
+validating the YAML against the schema for the deployed version.</td>
+<td><a
+href="https://check-jsonschema.readthedocs.io/en/latest/usage.html">CLI</a>
+· <a
+href="https://github.com/srl-labs/containerlab/blob/v0.83.0/schemas/clab.schema.json">Containerlab
+schema</a></td>
+</tr>
+<tr>
+<td><a
+href="https://steinzi.com/network-automation-landscape/?item=automation-tooling--configuration-and-api-validation--hurl">Hurl</a></td>
+<td>Commit expected HTTP responses alongside an inventory integration.
+Assert a named inventory object appears exactly once, including when the
+endpoint returns HTTP 200.</td>
+<td><a href="https://hurl.dev/docs/asserting-response.html">Response
+assertions</a></td>
+</tr>
+<tr>
+<td><a
+href="https://steinzi.com/network-automation-landscape/?item=automation-tooling--configuration-and-api-validation--cue">CUE</a></td>
+<td>Apply a shared constraint across inventory files, such as checking
+that a VLAN field falls within the team's allocation range.</td>
+<td><a
+href="https://cuelang.org/docs/tour/basics/validation/">Validating
+data</a></td>
+</tr>
+<tr>
+<td><a
+href="https://steinzi.com/network-automation-landscape/?item=automation-tooling--configuration-and-api-validation--conftest">Conftest</a></td>
+<td>Apply a team policy to structured change input. For example, test
+that explicitly designated eBGP neighbors use different local and peer
+ASNs.</td>
+<td><a href="https://www.conftest.dev/">Policy and test
+workflow</a></td>
+</tr>
+<tr>
+<td><a
+href="https://steinzi.com/network-automation-landscape/?item=python-eco-system--software-libraries--yangson">Yangson</a></td>
+<td>Validate a JSON instance against the YANG modules, features and
+content type used by the target deployment.</td>
+<td><a href="https://yangson.labs.nic.cz/quickstart.html">Validation
+examples</a></td>
+</tr>
+<tr>
+<td><a
+href="https://steinzi.com/network-automation-landscape/?item=python-eco-system--software-libraries--netaddr">netaddr</a></td>
+<td>Subtract assigned prefixes from an address pool and list the
+remaining CIDRs. Retain routing attributes separately when building
+route policy.</td>
+<td><a
+href="https://netaddr.readthedocs.io/en/latest/tutorial_03.html">Working
+with IP sets</a></td>
+</tr>
+<tr>
+<td><a
+href="https://steinzi.com/network-automation-landscape/?item=security--secrets-and-configuration-privacy--sops">SOPS</a></td>
+<td>Keep encrypted host or group variables in Git and let an authorized
+Ansible run decrypt them. Define recipients for the inventory being
+managed.</td>
+<td><a href="https://getsops.io/docs/">SOPS</a> · <a
+href="https://docs.ansible.com/projects/ansible/latest/collections/community/sops/sops_vars.html">Ansible
+integration</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="design-topology-and-check-physical-connections">Design topology
+and check physical connections</h2>
+<table>
+<thead>
+<tr>
+<th>Explore card</th>
+<th>When to use it</th>
+<th>Upstream evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a
+href="https://steinzi.com/network-automation-landscape/?item=network-state--topology-and-physical-design--netgraph">NetGraph</a></td>
+<td>Remove a link from a capacity model and compare maximum flow before
+and after. To predict routed demand, supply a routing model and traffic
+assumptions. The Python package is <code>ngraph</code> from
+networmix.</td>
+<td><a href="https://networmix.github.io/NetGraph/concepts/">Capacity
+and routing models</a></td>
+</tr>
+<tr>
+<td><a
+href="https://steinzi.com/network-automation-landscape/?item=network-state--topology-and-physical-design--networkx">NetworkX</a></td>
+<td>Find bridges in an undirected circuit graph, meaning links whose
+loss disconnects part of the graph. Shared ducts affect the result only
+if the model represents them.</td>
+<td><a
+href="https://networkx.org/documentation/stable/reference/algorithms/generated/networkx.algorithms.bridges.bridges.html">Bridge
+algorithm</a></td>
+</tr>
+<tr>
+<td><a
+href="https://steinzi.com/network-automation-landscape/?item=network-state--topology-and-physical-design--wireviz">WireViz</a></td>
+<td>Review a console cable's connector pin mapping in YAML, then
+generate the drawing and parts list used to build it.</td>
+<td><a
+href="https://github.com/wireviz/WireViz/blob/master/docs/README.md">Cable
+documentation and examples</a></td>
+</tr>
+<tr>
+<td><a
+href="https://steinzi.com/network-automation-landscape/?item=network-state--network-discovery-assurance--lldpd">lldpd</a></td>
+<td>Compare the switch and port advertised to a host with the planned
+rack cabling. Read neighbors using <code>lldpcli</code> and choose the
+stable <code>json0</code> output shape for a script.</td>
+<td><a href="https://lldpd.github.io/usage.html">Neighbor discovery and
+output formats</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="run-network-services">Run network services</h2>
+<h3 id="dns-and-dhcp">DNS and DHCP</h3>
+<table>
+<thead>
+<tr>
+<th>Explore card</th>
+<th>When to use it</th>
+<th>Upstream evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a
+href="https://steinzi.com/network-automation-landscape/?item=network-services--dns-and-dhcp--isc-kea">ISC
+Kea</a></td>
+<td>Reconcile a DHCP host reservation with approved inventory. Confirm
+the subnet, client identifier, host commands hook and host database
+before issuing reservation commands.</td>
+<td><a
+href="https://kea.readthedocs.io/en/stable/api.html#reservation-add">Reservation
+API</a></td>
+</tr>
+<tr>
+<td><a
+href="https://steinzi.com/network-automation-landscape/?item=network-services--dns-and-dhcp--powerdns-authoritative-server">PowerDNS
+Authoritative Server</a></td>
+<td>Write the A or AAAA record set for an assigned management address
+through the zone API. Scope replacement to the intended owner name and
+record type.</td>
+<td><a
+href="https://docs.powerdns.com/authoritative/http-api/zone.html">Zone
+and record-set API</a></td>
+</tr>
+<tr>
+<td><a
+href="https://steinzi.com/network-automation-landscape/?item=network-services--dns-and-dhcp--externaldns">ExternalDNS</a></td>
+<td>Publish names for Kubernetes Services or Ingresses using a DNS
+provider. Give clusters that share a zone distinct TXT owner IDs.</td>
+<td><a
+href="https://kubernetes-sigs.github.io/external-dns/latest/docs/registry/txt/">TXT
+record ownership</a></td>
+</tr>
+<tr>
+<td><a
+href="https://steinzi.com/network-automation-landscape/?item=network-services--dns-and-dhcp--zonemaster">Zonemaster</a></td>
+<td>Check a proposed delegation before changing the parent. Supply the
+candidate nameservers and glue, and make sure the proposed servers
+already answer.</td>
+<td><a href="https://doc.zonemaster.net/latest/using/cli.html">Testing
+an undelegated domain</a></td>
+</tr>
+</tbody>
+</table>
+<h3 id="routing-and-peering">Routing and peering</h3>
+<table>
+<thead>
+<tr>
+<th>Explore card</th>
+<th>When to use it</th>
+<th>Upstream evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a
+href="https://steinzi.com/network-automation-landscape/?item=network-services--routing-and-peering--arouteserver">ARouteServer</a></td>
+<td>Compile IXP peer inputs into a BIRD or OpenBGPD configuration and
+test expected advertisements with containerized BGP clients before
+onboarding a member.</td>
+<td><a href="https://arouteserver.readthedocs.io/en/latest/">Route
+server configuration</a> · <a
+href="https://arouteserver.readthedocs.io/en/latest/LIVETESTS.html">Live
+tests</a></td>
+</tr>
+<tr>
+<td><a
+href="https://steinzi.com/network-automation-landscape/?item=network-services--routing-and-peering--irrd">IRRd</a></td>
+<td>Resolve an AS-set recursively through GraphQL and compare the
+registered prefixes with a proposed import filter. The selected
+registries supply the declared policy.</td>
+<td><a
+href="https://irrd.readthedocs.io/en/stable/users/queries/graphql/">GraphQL
+queries</a></td>
+</tr>
+<tr>
+<td><a
+href="https://steinzi.com/network-automation-landscape/?item=network-services--routing-and-peering--krill">Krill</a></td>
+<td>Review a proposed Route Origin Authorization for delegated RPKI
+resources and compare it with observed announcements before authorizing
+an origin.</td>
+<td><a
+href="https://krill.docs.nlnetlabs.nl/en/stable/manage-roas.html">ROA
+management and analysis</a></td>
+</tr>
+<tr>
+<td><a
+href="https://steinzi.com/network-automation-landscape/?item=network-services--routing-and-peering--gobgp">GoBGP</a></td>
+<td>Advertise a known lab prefix from a cooperating peer using its gRPC
+API and observe the result of an import policy.</td>
+<td><a
+href="https://github.com/osrg/gobgp/blob/master/docs/sources/grpc-client.md">gRPC
+client example</a></td>
+</tr>
+<tr>
+<td><a
+href="https://steinzi.com/network-automation-landscape/?item=network-services--routing-and-peering--bgpkit-parser">BGPKIT
+Parser</a></td>
+<td>Extract announcements and withdrawals from an MRT collector file by
+peer, prefix or time. Keep the collector identity with the exported
+observations.</td>
+<td><a href="https://bgpkit.com/tools/parser">Parser</a> · <a
+href="https://bgpkit.com/duckdb/">DuckDB integration</a></td>
+</tr>
+</tbody>
+</table>
+<h3 id="cloud-reachability">Cloud reachability</h3>
+<table>
+<thead>
+<tr>
+<th>Explore card</th>
+<th>When to use it</th>
+<th>Upstream evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a
+href="https://steinzi.com/network-automation-landscape/?item=network-services--cloud-reachability--aws-reachability-analyzer">AWS
+Reachability Analyzer</a></td>
+<td>Trace a supported VPC path through configuration to find a blocking
+component. The analysis models forwarding without sending packets.</td>
+<td><a
+href="https://docs.aws.amazon.com/vpc/latest/reachability/how-reachability-analyzer-works.html">How
+the analysis works</a></td>
+</tr>
+<tr>
+<td><a
+href="https://steinzi.com/network-automation-landscape/?item=network-services--cloud-reachability--google-cloud-connectivity-tests">Google
+Cloud Connectivity Tests</a></td>
+<td>Examine how supported VPC, VPN or VLAN-attachment configuration
+would forward traffic. Some paths also support live data-plane
+diagnostics.</td>
+<td><a
+href="https://docs.cloud.google.com/network-intelligence-center/docs/connectivity-tests/concepts/overview">Connectivity
+Tests overview</a></td>
+</tr>
+<tr>
+<td><a
+href="https://steinzi.com/network-automation-landscape/?item=network-services--cloud-reachability--azure-network-watcher">Azure
+Network Watcher</a></td>
+<td>Investigate which next hop Azure selects from a VM toward a
+destination and which route table supplied that choice.</td>
+<td><a
+href="https://learn.microsoft.com/en-us/azure/network-watcher/next-hop-overview">Next
+hop</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="measure-paths-and-investigate-incidents">Measure paths and
+investigate incidents</h2>
+<table>
+<thead>
+<tr>
+<th>Explore card</th>
+<th>When to use it</th>
+<th>Upstream evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a
+href="https://steinzi.com/network-automation-landscape/?item=telemetry-and-observability--packet-and-flow-analysis--wireshark">Wireshark</a></td>
+<td>Use TShark to export DNS names, response codes and timings from a
+saved capture. Interpret timing in light of the packets the capture
+point observed.</td>
+<td><a
+href="https://www.wireshark.org/docs/man-pages/tshark.html">TShark
+CLI</a> · <a href="https://www.wireshark.org/docs/dfref/d/dns.html">DNS
+fields</a></td>
+</tr>
+<tr>
+<td><a
+href="https://steinzi.com/network-automation-landscape/?item=telemetry-and-observability--packet-and-flow-analysis--goflow2">GoFlow2</a></td>
+<td>Ingest NetFlow, IPFIX and sFlow from different exporters and send
+normalized records to the team's own enrichment and storage
+pipeline.</td>
+<td><a href="https://github.com/netsampler/goflow2">Collector
+architecture</a></td>
+</tr>
+<tr>
+<td><a
+href="https://steinzi.com/network-automation-landscape/?item=telemetry-and-observability--packet-and-flow-analysis--nfdump">nfdump</a></td>
+<td>Collect flows with <code>nfcapd</code>, then rank traffic by source
+or destination over an incident window. Account for the sampling
+configured on the exporter.</td>
+<td><a
+href="https://github.com/phaag/nfdump/blob/master/man/nfdump.1">Filters
+and aggregation</a></td>
+</tr>
+<tr>
+<td><a
+href="https://steinzi.com/network-automation-landscape/?item=telemetry-and-observability--active-measurements--globalping">Globalping</a></td>
+<td>Compare DNS or HTTP results for an owned service from probes in
+different networks. Select by geography or ASN and record the responding
+probe IDs.</td>
+<td><a href="https://github.com/jsdelivr/globalping-cli">CLI examples
+and probe selection</a></td>
+</tr>
+<tr>
+<td><a
+href="https://steinzi.com/network-automation-landscape/?item=telemetry-and-observability--active-measurements--iperf3">iPerf3</a></td>
+<td>Measure throughput between cooperating endpoints before and after a
+change. Save JSON results and keep direction, duration and transport
+settings comparable.</td>
+<td><a href="https://software.es.net/iperf/invoking.html">Invocation and
+options</a></td>
+</tr>
+<tr>
+<td><a
+href="https://steinzi.com/network-automation-landscape/?item=telemetry-and-observability--active-measurements--flent">Flent</a></td>
+<td>Measure round-trip delay while traffic loads a test link in both
+directions. Use the RRUL test to compare queue management under
+comparable conditions.</td>
+<td><a href="https://flent.org/tests.html">RRUL and other test
+definitions</a></td>
+</tr>
+<tr>
+<td><a
+href="https://steinzi.com/network-automation-landscape/?item=telemetry-and-observability--active-measurements--scamper">scamper</a></td>
+<td>Repeat measurements to known destinations from the same vantage
+point and process the saved <code>warts</code> results when
+investigating path changes.</td>
+<td><a href="https://www.caida.org/catalog/software/scamper/">CAIDA
+measurement tools</a></td>
+</tr>
+<tr>
+<td><a
+href="https://steinzi.com/network-automation-landscape/?item=telemetry-and-observability--monitoring-alerting--linuxptp">LinuxPTP</a></td>
+<td>Query a participating PTP clock with <code>pmc</code> to inspect
+grandmaster identity and offset across a timing-network change.</td>
+<td><a href="https://www.linuxptp.org/documentation/pmc/">Management
+client</a></td>
+</tr>
+<tr>
+<td><a
+href="https://steinzi.com/network-automation-landscape/?item=telemetry-and-observability--monitoring-alerting--network-ups-tools">Network
+UPS Tools</a></td>
+<td>Correlate a rack outage with UPS battery state and charge. The
+driver determines which values appear in <code>upsc</code>. Search for
+<strong>NUT</strong> in Explore.</td>
+<td><a
+href="https://networkupstools.org/historic/v2.8.5/docs/man/upsc.html">upsc
+manual</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="provision-hosts-and-build-reproducible-labs">Provision hosts and
+build reproducible labs</h2>
+<table>
+<thead>
+<tr>
+<th>Explore card</th>
+<th>When to use it</th>
+<th>Upstream evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a
+href="https://steinzi.com/network-automation-landscape/?item=automation-tooling--provisioning-and-host-networking--netplan">Netplan</a></td>
+<td>Try an address, bond, VLAN or route change on a Linux host with a
+timed confirmation. Verify the active configuration after a timeout or
+cancellation.</td>
+<td><a
+href="https://netplan.readthedocs.io/en/stable/netplan-try/">netplan try
+and rollback caveats</a></td>
+</tr>
+<tr>
+<td><a
+href="https://steinzi.com/network-automation-landscape/?item=automation-tooling--provisioning-and-host-networking--cloud-init">cloud-init</a></td>
+<td>Set up a new collector's management NIC at first boot. Match by MAC
+and use the supported network-v2 fields for the chosen renderer.</td>
+<td><a
+href="https://docs.cloud-init.io/en/latest/reference/network-config-format-v2.html">Network
+configuration v2</a></td>
+</tr>
+<tr>
+<td><a
+href="https://steinzi.com/network-automation-landscape/?item=automation-tooling--provisioning-and-host-networking--metallb">MetalLB</a></td>
+<td>Assign a bare-metal Kubernetes LoadBalancer Service an address from
+a pool and announce it using L2 or BGP.</td>
+<td><a href="https://metallb.io/configuration/">Pools and
+advertisements</a></td>
+</tr>
+<tr>
+<td><a
+href="https://steinzi.com/network-automation-landscape/?item=automation-tooling--provisioning-and-host-networking--canonical-maas">Canonical
+MAAS</a></td>
+<td>Select fabrics, VLANs and subnets when commissioning bare-metal
+hosts so deployed machines receive the intended connectivity.</td>
+<td><a
+href="https://canonical.com/maas/docs/latest/explanation/networking/">MAAS
+networking model</a></td>
+</tr>
+<tr>
+<td><a
+href="https://steinzi.com/network-automation-landscape/?item=automation-tooling--provisioning-and-host-networking--onie">ONIE</a></td>
+<td>Bootstrap a compatible bare-metal switch by making its matching NOS
+installer available through an installer-discovery method supported by
+the switch.</td>
+<td><a
+href="https://opencomputeproject.github.io/onie/design-spec/discovery.html">Installer
+discovery order</a></td>
+</tr>
+<tr>
+<td><a
+href="https://steinzi.com/network-automation-landscape/?item=labbing--lab-tools--netopeer2">Netopeer2</a></td>
+<td>Load deployment YANG models into an isolated sysrepo datastore and
+exercise a NETCONF client's reads and edits against the lab server.</td>
+<td><a href="https://github.com/CESNET/netopeer2#readme">NETCONF
+toolset</a></td>
+</tr>
+<tr>
+<td><a
+href="https://steinzi.com/network-automation-landscape/?item=labbing--lab-tools--snmp-simulator">SNMP
+Simulator</a></td>
+<td>Replay a recorded SNMP agent to test a collector change. Use
+variation modules when the test requires counters that advance over
+time.</td>
+<td><a
+href="https://docs.lextudio.com/snmpsim/documentation/building-simulation-data">Creating
+fixtures</a> · <a
+href="https://docs.lextudio.com/snmpsim/documentation/recording-with-variation-modules">Variation
+modules</a></td>
+</tr>
+<tr>
+<td><a
+href="https://steinzi.com/network-automation-landscape/?item=labbing--lab-tools--dmtf-redfish-mockup-server">DMTF
+Redfish Mockup Server</a></td>
+<td>Exercise an out-of-band collector against a saved SmartNIC resource
+tree. Static mockups suit traversal and parsing tests.</td>
+<td><a href="https://github.com/DMTF/Redfish-Mockup-Server">Server</a> ·
+<a href="https://redfish.dmtf.org/redfish/mockups/v1/1905">DMTF SmartNIC
+fixture</a></td>
+</tr>
+<tr>
+<td><a
+href="https://steinzi.com/network-automation-landscape/?item=labbing--network-virtualization-platforms--kathar%C3%A1">Kathará</a></td>
+<td>Share a containerized routing lab, including
+interface-to-collision-domain assignments, so another engineer can
+recreate the topology.</td>
+<td><a
+href="https://www.kathara.org/man-pages/kathara-lab.conf.5.html">Lab
+file format</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="three-integrations-on-existing-cards">Three integrations on
+existing cards</h2>
+<table>
+<thead>
+<tr>
+<th>Explore card</th>
+<th>Integration and operator use</th>
+<th>Upstream evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a
+href="https://steinzi.com/network-automation-landscape/?item=network-state--network-source-of-truth--netbox-community">Netbox
+Community</a></td>
+<td><strong>OSISM NetBox Manager</strong> turns reviewed YAML into
+NetBox objects. Its sample inventory shows the relationships between
+sites, devices, interfaces, VLANs and cables.</td>
+<td><a href="https://github.com/osism/netbox-manager">Project and
+inventory examples</a></td>
+</tr>
+<tr>
+<td><a
+href="https://steinzi.com/network-automation-landscape/?item=telemetry-and-observability--monitoring-alerting--prometheus">Prometheus</a></td>
+<td><strong>Blackbox Exporter</strong> probes DNS or HTTP from a known
+monitoring location. A probe across a change window adds the service
+view to device telemetry.</td>
+<td><a
+href="https://prometheus.io/docs/guides/multi-target-exporter/">Multi-target
+exporter walkthrough</a></td>
+</tr>
+<tr>
+<td><a
+href="https://steinzi.com/network-automation-landscape/?item=python-eco-system--network-programmability-frameworks--nornir">Nornir</a></td>
+<td><strong>nornir-validate</strong> compares device observations with
+intended values. Start from the IOS examples for neighbors, interface
+modes and allowed VLANs.</td>
+<td><a href="https://github.com/sjhloco/nornir-validate">Workflow</a> ·
+<a
+href="https://github.com/sjhloco/nornir-validate/blob/v1.0.0/example_validation_files/ios_validations.yml">IOS
+examples</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="openwrt-edge-automation-with-uci-and-ubus">OpenWrt edge
+automation with UCI and ubus</h2>
+<p>On a managed OpenWrt router, UCI gives automation a view of
+persistent configuration, while ubus exposes the state reported by
+running services. For a logical interface named <code>lan</code>, these
+read-only commands compare its configuration, any pending edits and
+netifd's live view. Substitute the logical interface name used on your
+device. <a href="https://github.com/openwrt/uci/blob/master/cli.c">UCI
+command implementation</a> · <a
+href="https://github.com/openwrt/ubus">ubus</a> · <a
+href="https://github.com/openwrt/netifd/blob/master/ubus.c">netifd
+interface status</a></p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="ex">uci</span> show network.lan</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="ex">uci</span> changes network</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="ex">ubus</span> call network.interface.lan status</span></code></pre></div>
+<p>For a planned change, review the UCI edits, commit the network
+package, reload the relevant service, and check the interface status
+again. Compare the addresses, routes and interface state with the
+intended outcome. A successful commit records the configuration. The
+response from netifd shows what the service applied.</p>
+<h2 id="evidence-behind-the-examples">Evidence behind the examples</h2>
+<p>The December research used the two pinned public files above,
+synthetic configurations for jd, check-jsonschema, CUE, Conftest,
+NetGraph and NetworkX, a synthetic DNS answer, and a read-only Hurl
+check of Explore. The operator examples elsewhere in the tables are
+drawn from the linked manuals, project examples and deployment
+write-ups.</p>
+<p><a href="practical-tools-review-2026-12-artwork.html">Artwork sources
+and credits</a></p>
+</body>
+</html>
