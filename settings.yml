@@ -131,7 +131,7 @@ footer:
     # youtube: "https://www.youtube.com/c/cloudnativefdn"
   logo: "https://raw.githubusercontent.com/cncf/artwork/master/other/cncf/horizontal/white/cncf-white.svg"
   text: |
-      [Network automation tooling review](/network-automation-landscape/research/tooling-gap-review-2026-12.html) · [MCP and A2A infrastructure review](/network-automation-landscape/research/mcp-a2a-gateway-review-2026-12.html)
+      [Network operator field guide](/network-automation-landscape/research/practical-tools-review-2026-12.html) · [Network automation tooling review](/network-automation-landscape/research/tooling-gap-review-2026-12.html) · [MCP and A2A infrastructure review](/network-automation-landscape/research/mcp-a2a-gateway-review-2026-12.html)
 
       Copyright © 2024 STEINZI. Some rights reserved...
       Thanks for helping: Urs Baumann - Mateusz Frąk - Guillaume Mazoyer - Roman Dodin
@@ -142,6 +142,7 @@ groups:
   - name: Projects and products
     categories:
       - Network state
+      - Network services
       - Telemetry and observability
       - Automation Tooling
       - Security
