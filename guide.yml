@@ -58,6 +58,19 @@ categories:
     content: |
       A fast growing category is special purpose tools to managing automation workflows. At a simple level an Automation tool has the ability to take some script or config, run this on our behalf, and return the result. As you can imagine, this could be as simple as a shell script and a cron job, or as complicated as a full end to end solution. More mature tools integrate with source control systems, the SoT, and provide tests and collaboration tools that resemble software development tools. This is the nexus of where a network engineers meets the software development lifecycle and will need to skill up accordingly.
 
+    subcategories:
+      - subcategory: "OpenWrt edge automation"
+        content: |
+          On an OpenWrt router, the Unified Configuration Interface (UCI) shows how an interface is configured. The ubus interface to the network daemon (netifd) shows what the router is actually running. Compare both when an edge link fails to come up after a change.
 
+          For example, these read-only commands inspect the logical interface named `lan`. Substitute the interface name used on your router.
 
+          ```sh
+          uci show network.lan
+          uci changes network
+          ubus call network.interface.lan status
+          ```
 
+          Look at the configured protocol and device, then check the runtime response for `up`, `l3_device` and assigned addresses. UCI reads can include pending edits. Use the second command to see those edits before treating the first result as saved configuration. Saving settings and reloading the network service are separate operations.
+
+          [UCI command reference](https://openwrt.org/docs/guide-user/base-system/uci) · [OpenWrt ubus reference](https://openwrt.org/docs/techref/ubus) · [netifd interface status implementation](https://github.com/openwrt/netifd/blob/master/ubus.c)

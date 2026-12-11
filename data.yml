@@ -19,7 +19,7 @@ categories:
             # To describe the software business model and or licence.
             project: full-open-source
             crunchbase: https://www.crunchbase.com/organization/netbox-labs
-            description: NetBox is the leading solution for modeling and documenting modern networks.
+            description: "NetBox models devices, addresses and connections as a network source of truth. OSISM NetBox Manager can populate that inventory from version-controlled YAML."
             homepage_url: https://netboxlabs.com
             logo: netbox_logo.svg
             repo_url: https://github.com/netbox-community/netbox
@@ -32,7 +32,10 @@ categories:
               documentation_url: https://netboxlabs.com/docs/netbox/en/stable/
               tag: 
                 - intent
-              summary_tags: "ipam, dcim, nsot, database"
+              summary_tags: "ipam, dcim, nsot, database, OSISM NetBox Manager, inventory as code"
+              other_links:
+                - name: OSISM NetBox Manager examples
+                  url: https://github.com/osism/netbox-manager
               blog_url: https://netboxlabs.com/blog/
               docker_url: https://hub.docker.com/r/netboxcommunity/netbox/
               summary_business_use_case: "Provides centralized network intended state and documentation as well as IPAM and DCIM and scripting functionality."
@@ -226,24 +229,18 @@ categories:
               summary_release_rate: "Regularly updated"
               summary_personas: "Network Engineers, Security Analysts, Network Operations Teams"
 
-          - name: ServiceRadar
-            project: full-open-source
-            description: "ServiceRadar is an open-source, distributed network monitoring system designed for security and performance in constrained or hard-to-reach environments. It uses a zero-trust architecture with lightweight agents to provide real-time monitoring, alerting, and network discovery."
-            homepage_url: https://serviceradar.cloud
-            logo: serviceradar.svg
-            repo_url: https://github.com/carverauto/serviceradar
+          - name: "lldpd"
+            project: "full-open-source"
+            description: "LLDP daemon and lldpcli client for reading the chassis and port identifiers advertised by adjacent devices. The json0 format keeps a consistent shape for automation."
+            homepage_url: "https://lldpd.github.io/"
+            logo: "lldpd.png"
+            repo_url: "https://github.com/lldpd/lldpd"
             extra:
-              documentation_url: https://docs.serviceradar.cloud
-              twitter: https://twitter.com/ServiceRadar
-              summary_use_case: "Real-time, secure monitoring of distributed infrastructure, network devices via SNMP, and services, with a focus on edge computing and hard-to-reach environments."
-              summary_business_use_case: "Provides secure, comprehensive visibility into distributed networks without introducing new attack vectors. Reduces downtime and operational costs in environments where traditional monitoring is unfeasible or insecure."
-              summary_integration: "Webhooks, Custom gRPC-based checkers, NetBox, Armis, MCP"
+              documentation_url: "https://lldpd.github.io/usage.html"
+              summary_use_case: "Compare a host's advertised switch and port with intended cabling after a rack move. Discovery depends on the neighbor sending advertisements."
               tag:
-                - observability
-              summary_tags: "monitoring, alerting, distributed systems, zero-trust, mTLS, edge computing, SNMP, open-source"
-              summary_personas: "Network Engineers, DevOps Engineers, SREs, Security Teams"
-              summary_features: "Zero-trust architecture with mTLS, lightweight Go/Rust agents, distributed pollers, gRPC communication, real-time alerting, dynamic configuration via KV store, network discovery."
-
+                - "collector"
+              summary_tags: "lldpcli, LLDP, neighbor discovery, switch ports, cabling, Layer 2, json0"
       - name: Testing, Compliance & Querying
         items:
           # TODO add the enterprise version
@@ -366,22 +363,6 @@ categories:
               summary_personas: "Network Engineers, DevOps Engineers, QA Engineers"
               summary_release_rate: "Regularly updated"
 
-          - name: narrowin Lightweight Network Explorer
-            project: enterprise
-            description: Highly intuitive graphical multivendor network observability platform for IT and OT/IoT networks.
-            homepage_url: https://demo.narrowin.ch
-            logo: narrowin-logo.svg
-            extra:
-              tag:
-                - observability
-              summary_tags: "network topology, network visibility, device and config backup, ipam, network inventory"
-              summary_use_case: "Continuous network documentation and visualization, including inventory, history, config management and analytics (spanning tree, impact analysis, config best practices). One time network assessments possible."
-              summary_integration: "PRTG"
-              summary_business_use_case: "Accelerates network (re-)design projects and troubleshooting. Improves reliability and security of the network. Makes network information more accessible across roles and teams."
-              documentation_url: https://narrowin.ch/en/network_explorer.html
-              summary_release_rate: "Regularly updated"
-              summary_personas: "Network Engineers, Security Analysts, Network Operations Teams"
-
           - name: Robot Framework
             project: full-open-source
             description: "Robot Framework is an open-source automation framework for test automation and robotic process automation (RPA). It is supported by the Robot Framework Foundation and widely used in the industry."
@@ -434,6 +415,195 @@ categories:
                 - collector
               summary_tags: "config backup, network devices, git, multi-vendor, rancid-replacement, versioning"
               summary_personas: "Network Engineers, Network Operations Teams, DevOps Engineers"
+
+      - name: Topology and physical design
+        items:
+          - name: "NetGraph"
+            project: "full-open-source"
+            description: "Models topology, link capacity, traffic demands and failures in Python or YAML. It can compute maximum flow and simulate routing on the modeled network."
+            homepage_url: "https://networmix.github.io/NetGraph/"
+            repo_url: "https://github.com/networmix/NetGraph"
+            logo: "netgraph.png"
+            extra:
+              documentation_url: "https://networmix.github.io/NetGraph/concepts/"
+              summary_use_case: "Compare modeled capacity before and after a circuit failure. Set the link capacities and choose a routing model that reflects the planning question."
+              tag:
+                - "tool"
+              summary_tags: "networmix, ngraph, capacity planning, maximum flow, ECMP, topology, link failure, network simulation"
+          - name: "NetworkX"
+            project: "full-open-source"
+            description: "Python library for creating and analyzing graphs. Its algorithms can find paths, bridges and connected components in a modeled network."
+            homepage_url: "https://networkx.org/"
+            repo_url: "https://github.com/networkx/networkx"
+            logo: "networkx.png"
+            extra:
+              documentation_url: "https://networkx.org/documentation/stable/reference/algorithms/generated/networkx.algorithms.bridges.bridges.html"
+              summary_use_case: "Represent sites and circuits as an undirected graph and find the links whose loss would disconnect part of the network."
+              tag:
+                - "sdk"
+              summary_tags: "Python, graph theory, bridges, circuit inventory, topology, physical diversity, network resilience"
+          - name: "WireViz"
+            project: "full-open-source"
+            description: "Generates connector pinout diagrams and bills of materials from YAML descriptions of wires, connectors and cable assemblies."
+            homepage_url: "https://github.com/wireviz/WireViz"
+            repo_url: "https://github.com/wireviz/WireViz"
+            logo: "wireviz.png"
+            extra:
+              documentation_url: "https://github.com/wireviz/WireViz/blob/master/docs/README.md"
+              summary_use_case: "Review a console or breakout cable in Git and generate a drawing and tab-separated parts list from the same definition."
+              tag:
+                - "tool"
+              summary_tags: "cable documentation, pinout, harness, connectors, console cable, physical layer, YAML, bill of materials"
+
+  - name: Network services
+    subcategories:
+      - name: DNS and DHCP
+        items:
+          - name: "ISC Kea"
+            project: "hybrid"
+            description: "DHCPv4 and DHCPv6 servers with a management API for subnets, leases and host reservations. ISC offers subscriber hooks in addition to the open-source distribution."
+            homepage_url: "https://www.isc.org/kea/"
+            repo_url: "https://github.com/isc-projects/kea"
+            logo: "isc-kea.png"
+            extra:
+              documentation_url: "https://kea.readthedocs.io/en/stable/api.html#reservation-add"
+              summary_use_case: "Reconcile DHCP reservations with approved inventory records. The reservation commands require the host commands hook and a compatible host database."
+              tag:
+                - "executor"
+              summary_tags: "Kea DHCP, ISC, DHCPv4, DHCPv6, DDI, IPAM, host reservations, configuration API, Stork"
+          - name: "PowerDNS Authoritative Server"
+            project: "oss-with-paid-support"
+            description: "Serves authoritative DNS zones and exposes an HTTP API for managing zones and record sets."
+            homepage_url: "https://www.powerdns.com/powerdns-authoritative-server"
+            repo_url: "https://github.com/PowerDNS/pdns"
+            logo: "powerdns-authoritative.png"
+            extra:
+              documentation_url: "https://docs.powerdns.com/authoritative/http-api/zone.html"
+              summary_use_case: "Reconcile an A or AAAA record set when the management address for a device changes. A replacement applies to the entire selected record set."
+              tag:
+                - "executor"
+              summary_tags: "PowerDNS, pdns, authoritative DNS, DNS automation, DDI, RRset, HTTP API, zone provisioning"
+          - name: "ExternalDNS"
+            project: "full-open-source"
+            description: "Kubernetes controller that reconciles DNS records at an authoritative provider from resources such as Services and Ingresses."
+            homepage_url: "https://kubernetes-sigs.github.io/external-dns/"
+            repo_url: "https://github.com/kubernetes-sigs/external-dns"
+            logo: "external-dns.png"
+            extra:
+              documentation_url: "https://kubernetes-sigs.github.io/external-dns/latest/docs/registry/txt/"
+              summary_use_case: "Publish a DNS record when a Service acquires an address. Give each cluster its own TXT registry owner ID when multiple clusters share a zone."
+              tag:
+                - "executor"
+              summary_tags: "external-dns, Kubernetes, authoritative DNS, service discovery, Ingress, PowerDNS, TXT registry, DNS reconciliation"
+          - name: "Zonemaster"
+            project: "full-open-source"
+            description: "Validates DNS delegations, authoritative server behavior and DNSSEC. Its CLI can test candidate nameservers, glue and DS records before the parent zone publishes a change."
+            homepage_url: "https://zonemaster.net/"
+            logo: "zonemaster.png"
+            repo_url: "https://github.com/zonemaster/zonemaster"
+            extra:
+              documentation_url: "https://doc.zonemaster.net/latest/using/cli.html"
+              summary_use_case: "Run an undelegated test against the answering candidate servers before a nameserver migration and review the test results before updating the parent zone."
+              tag:
+                - "tool"
+              summary_tags: "DNS, DNSSEC, delegation, DS records, glue, authoritative servers, pre-change validation"
+      - name: Routing and peering
+        items:
+          - name: "ARouteServer"
+            project: "full-open-source"
+            description: "Compiles route-server configuration for BIRD and OpenBGPD from peer and policy definitions. Its live tests exercise the resulting configuration with containerized BGP clients."
+            homepage_url: "https://arouteserver.readthedocs.io/en/latest/"
+            repo_url: "https://github.com/pierky/arouteserver"
+            logo: "arouteserver.png"
+            extra:
+              documentation_url: "https://arouteserver.readthedocs.io/en/latest/LIVETESTS.html"
+              summary_use_case: "Review an exchange member’s onboarding data and test the resulting import and export behavior in a route-server lab."
+              tag:
+                - "tool"
+              summary_tags: "ARouteServer, IXP, route server, BIRD, OpenBGPD, BGP, peering, policy generation, route policy tests"
+          - name: "IRRd"
+            project: "full-open-source"
+            description: "Internet Routing Registry daemon that serves registered routing policy and exposes a GraphQL interface for querying route objects and AS-sets."
+            homepage_url: "https://www.irrd.net/"
+            repo_url: "https://github.com/irrdnet/irrd"
+            logo: "irrd.png"
+            extra:
+              documentation_url: "https://irrd.readthedocs.io/en/stable/users/queries/graphql/"
+              summary_use_case: "Expand an AS-set into registered IPv4 or IPv6 prefixes and compare the result with a proposed routing filter, using the registry sources your policy trusts."
+              tag:
+                - "intent"
+              summary_tags: "IRRd, Internet Routing Registry daemon, IRR, RPSL, AS-set, prefix filtering, GraphQL, routing policy"
+          - name: "Krill"
+            project: "oss-with-paid-support"
+            description: "RPKI certificate authority software from NLnet Labs for managing delegated Internet number resources and publishing Route Origin Authorizations."
+            homepage_url: "https://nlnetlabs.nl/projects/routing/krill/"
+            repo_url: "https://github.com/NLnetLabs/krill"
+            logo: "rpki-krill.png"
+            extra:
+              documentation_url: "https://krill.docs.nlnetlabs.nl/en/stable/manage-roas.html"
+              summary_use_case: "Review a proposed prefix, maximum length and origin AS against observed BGP announcements before publishing a ROA for resources you control."
+              tag:
+                - "executor"
+              summary_tags: "NLnet Labs, RPKI, ROA, delegated certificate authority, route origin authorization, BGP, routing security"
+          - name: "GoBGP"
+            project: "full-open-source"
+            description: "BGP implementation in Go with a gRPC API for managing peers and paths. A lab can drive its control plane from an automated test."
+            homepage_url: "https://osrg.github.io/gobgp/"
+            repo_url: "https://github.com/osrg/gobgp"
+            logo: "gobgp.png"
+            extra:
+              documentation_url: "https://github.com/osrg/gobgp/blob/master/docs/sources/grpc-client.md"
+              summary_use_case: "Have a cooperating lab peer advertise a known prefix and verify how the system under test handles the import policy."
+              tag:
+                - "lab"
+              summary_tags: "GoBGP, gobgpd, BGP speaker, gRPC, programmable peer, routing lab, route policy, network testing"
+          - name: "BGPKIT Parser"
+            project: "full-open-source"
+            description: "Rust library and CLI that decode MRT routing archives and export BGP announcements and withdrawals as structured records."
+            homepage_url: "https://bgpkit.com/tools/parser/"
+            logo: "bgpkit-parser.png"
+            repo_url: "https://github.com/bgpkit/bgpkit-parser"
+            extra:
+              documentation_url: "https://bgpkit.com/duckdb/"
+              summary_use_case: "Filter Route Views or RIPE RIS updates by prefix and time, then count announcements and withdrawals in DuckDB using exported JSON or the BGPKIT extension."
+              tag:
+                - "collector"
+              summary_tags: "BGPKIT, bgpkit-parser, BGP, MRT, Route Views, RIPE RIS, DuckDB, routing history"
+      - name: Cloud reachability
+        items:
+          - name: "AWS Reachability Analyzer"
+            project: "saas"
+            description: "Analyzes AWS network configuration between supported resources and identifies a modeled path or a blocking component such as a route table, security group or network ACL."
+            homepage_url: "https://docs.aws.amazon.com/vpc/latest/reachability/"
+            logo: "aws-reachability-analyzer.png"
+            extra:
+              documentation_url: "https://docs.aws.amazon.com/vpc/latest/reachability/what-is-reachability-analyzer.html"
+              summary_use_case: "Rerun a path analysis after a VPC configuration change. AWS bills per analysis, which models configuration without sending test packets."
+              tag:
+                - "tool"
+              summary_tags: "Amazon VPC Reachability Analyzer, AWS, Network Insights Path, route table, security group, VPC, reachability"
+          - name: "Google Cloud Connectivity Tests"
+            project: "freemium"
+            description: "Uses the Google Cloud Network Management API to analyze expected forwarding between endpoints. Supported scenarios also provide live data-plane diagnostics."
+            homepage_url: "https://cloud.google.com/network-intelligence-center/docs/connectivity-tests/concepts/overview"
+            logo: "google-cloud-connectivity-tests.png"
+            extra:
+              documentation_url: "https://docs.cloud.google.com/network-intelligence-center/docs/connectivity-tests/concepts/overview"
+              summary_use_case: "Trace a modeled path through a VPC or VPN configuration when a service loses connectivity. Test runs have a monthly free allowance and usage-based pricing beyond it."
+              tag:
+                - "tool"
+              summary_tags: "GCP Connectivity Tests, Network Intelligence Center, Google Cloud Network Management API, VPC, VPN, reachability"
+          - name: "Azure Network Watcher"
+            project: "freemium"
+            description: "Provides diagnostics for Azure virtual networks. The Next hop tool reports the selected next-hop type, next-hop address and route table for a VM and destination."
+            homepage_url: "https://azure.microsoft.com/en-us/products/network-watcher"
+            logo: "azure-network-watcher.png"
+            extra:
+              documentation_url: "https://learn.microsoft.com/en-us/azure/network-watcher/next-hop-overview"
+              summary_use_case: "Check whether a VM's selected route points to the expected virtual appliance. Diagnostic checks have an included allowance and metered usage beyond it."
+              tag:
+                - "observability"
+              summary_tags: "Microsoft Azure, Network Watcher, next hop, user-defined routes, UDR, virtual network, route diagnostics"
 
   - name: Telemetry and observability
     subcategories:
@@ -689,7 +859,7 @@ categories:
 
           - name: Prometheus
             project: full-open-source
-            description: An open-source systems monitoring and alerting toolkit, popular in cloud-native environments but also very applicable to network monitoring.
+            description: "Prometheus collects time-series metrics and evaluates alerting rules. Its Blackbox Exporter measures DNS, HTTP and TCP service availability from the prober’s location."
             homepage_url: https://prometheus.io/
             logo: prometheus.png
             repo_url: https://github.com/prometheus/prometheus
@@ -701,7 +871,10 @@ categories:
               summary_integration: "Grafana, Alertmanager, various exporters for different systems and services"
               tag: 
                 - collector
-              summary_tags: "monitoring, metrics, alerting, time series database, cloud-native"
+              summary_tags: "monitoring, metrics, alerting, time series database, cloud-native, Prometheus Blackbox Exporter, blackbox_exporter, synthetic monitoring"
+              other_links:
+                - name: Blackbox Exporter multi-target guide
+                  url: https://prometheus.io/docs/guides/multi-target-exporter/
               summary_personas: "Site Reliability Engineers, DevOps Engineers, System Administrators, Network Engineers"
               summary_release_rate: "Major releases approximately every 6-8 weeks"
               blog_url: https://prometheus.io/blog/
@@ -754,28 +927,30 @@ categories:
               slack_url: https://zabbix.com/community
               mailing_list_url: https://lists.sourceforge.net/lists/listinfo/zabbix-users
 
-          - name: Netos NetOps
-            project: full-open-source
-            description: "Built with Ansible Semaphore, the Netos NetOps project lays the foundation to install and manage NetBox, and other network tools."
-            homepage_url: https://docs.netos.io/books/1-semaphore-netops
-            logo: netos-netops.svg
-            repo_url: https://github.com/netos-networks/netos-netops
+          - name: "LinuxPTP"
+            project: "full-open-source"
+            description: "Implements Precision Time Protocol on Linux. Its ptp4l daemon and pmc management client expose clock identity, port state and offset for timing-network checks."
+            homepage_url: "https://www.linuxptp.org/"
+            logo: "linuxptp.png"
+            repo_url: "https://github.com/richardcochran/linuxptp"
             extra:
-              summary_use_case: "A framework that makes it simple and fast to deploy and manage open-source enterprise networking applications and tools."
-              summary_business_use_case: "Deliver consistent development, test, and production network automation tooling, through automation."
-              summary_integration: "Deploy Ansible, Python, and bash scripts to integrate with any computer system."
-              tag: 
-                - orchestration
-              summary_tags: "platform engineering, infrastructure-as-code, DevOps, NetDevOps"
-              summary_personas: "Network Engineers, DevOps Engineers, IT Operations"
-              summary_features: "Deploy, upgrade, backup, restore, and manage NetBox and other networking tools."
-              blog_url: https://netos.io/articles-and-research
-              twitter: https://twitter.com/NetosNetworks
-              documentation_url: https://docs.netos.io/shelves/netos-netops
-              github_discussions_url: https://github.com/netos-networks/netos-fabric/discussions
-              linkedin_url: https://www.linkedin.com/company/netos-networks
-              youtube_url: https://www.youtube.com/@netos-networks
-              slack_url: https://netdev-community.slack.com/archives/C07RC7E803B
+              documentation_url: "https://www.linuxptp.org/documentation/pmc/"
+              summary_use_case: "Compare the selected grandmaster and reported offset on a participating clock before and after timing-network maintenance."
+              tag:
+                - "observability"
+              summary_tags: "ptp4l, pmc, PTP, IEEE 1588, clock synchronization, grandmaster, timing"
+          - name: "Network UPS Tools"
+            project: "full-open-source"
+            description: "Network UPS Tools (NUT) exposes power-device status through a common interface. The upsc client can return supported UPS variables in JSON for automation."
+            homepage_url: "https://networkupstools.org/"
+            logo: "network-ups-tools.png"
+            repo_url: "https://github.com/networkupstools/nut"
+            extra:
+              documentation_url: "https://networkupstools.org/historic/v2.8.5/docs/man/upsc.html"
+              summary_use_case: "Correlate a rack losing switch connectivity with the UPS on-battery state and charge reported by its driver."
+              tag:
+                - "observability"
+              summary_tags: "NUT, upsc, UPS, rack power, battery, power telemetry, site monitoring"
       - name: Telemetry & Data Collection
         items:
           - name: Telegraf
@@ -800,15 +975,16 @@ categories:
               youtube_url: https://www.youtube.com/influxdata
           - name: gNMIc
             project: full-open-source
-            description: gNMIc is a full-featured gNMI-focused streaming telemetry collector with rich data processing capabilities and high-availability support.
+            description: "gNMIc provides a gNMI command-line client, Go API and streaming telemetry collector with data processing and high-availability support."
             homepage_url: https://gnmic.openconfig.net/
             logo: gnmic.svg
             repo_url: https://github.com/openconfig/gnmic
             extra:
               documentation_url: https://gnmic.openconfig.net/
-              summary_use_case: "gNMI-based network device management, telemetry collection"
+              summary_use_case: "Subscribe to streaming telemetry from the CLI or integrate gNMI reads and subscriptions into a Go application."
               tag: 
                 - collector
+                - sdk
               summary_tags: "gNMI, network automation, telemetry, Go"
               summary_personas: "Network Engineers, SREs, Network Automation Specialists"
               summary_features: "gNMI client, telemetry collection, configuration management"
@@ -884,6 +1060,94 @@ categories:
               summary_personas: "Software Architects, Network Engineers, Software Developers, CTOs"
               summary_features: "UDP Gateway, AWS integration, multiplexed packet delivery, event based"
 
+      - name: Packet and flow analysis
+        items:
+          - name: "Wireshark"
+            project: "full-open-source"
+            description: "Wireshark decodes packet captures. Its TShark command-line analyzer applies display filters and exports protocol fields or JSON for scripts and incident reports."
+            homepage_url: "https://www.wireshark.org/"
+            logo: "wireshark.png"
+            repo_url: "https://github.com/wireshark/wireshark"
+            extra:
+              documentation_url: "https://www.wireshark.org/docs/man-pages/tshark.html"
+              summary_use_case: "Extract DNS query names, response codes and transaction times from a saved capture to compare client behavior across a change."
+              tag:
+                - "observability"
+              summary_tags: "TShark, PCAP, PCAPNG, packet capture, protocol analysis, DNS, display filters"
+          - name: "GoFlow2"
+            project: "full-open-source"
+            description: "Normalizes sFlow, NetFlow and IPFIX records from network exporters and forwards the decoded records for downstream storage and analysis."
+            homepage_url: "https://github.com/netsampler/goflow2"
+            logo: "goflow2.png"
+            repo_url: "https://github.com/netsampler/goflow2"
+            extra:
+              documentation_url: "https://github.com/netsampler/goflow2#readme"
+              summary_use_case: "Feed flow records from different router platforms into one analytics pipeline with a consistent field format."
+              tag:
+                - "collector"
+              summary_tags: "GoFlow2, GoFlow, sFlow, NetFlow, IPFIX, exporter, flow collection, network telemetry"
+          - name: "nfdump"
+            project: "full-open-source"
+            description: "Collects, filters and aggregates network flow records. The nfcapd collector writes an archive that operators can query from the nfdump CLI."
+            homepage_url: "https://github.com/phaag/nfdump"
+            logo: "nfdump.png"
+            repo_url: "https://github.com/phaag/nfdump"
+            extra:
+              documentation_url: "https://github.com/phaag/nfdump/blob/master/man/nfdump.1"
+              summary_use_case: "Filter an incident window and rank source or destination groups by traffic volume, taking the exporter's sampling settings into account."
+              tag:
+                - "collector"
+              summary_tags: "nfcapd, NetFlow, IPFIX, flow archive, aggregation, traffic accounting"
+      - name: Active measurements
+        items:
+          - name: "Globalping"
+            project: "freemium"
+            description: "Runs DNS, ping, traceroute and HTTP measurements through a distributed probe network. The API and CLI select probes by geography or ASN and provide structured results."
+            homepage_url: "https://globalping.io/"
+            logo: "globalping.png"
+            repo_url: "https://github.com/jsdelivr/globalping"
+            extra:
+              documentation_url: "https://github.com/jsdelivr/globalping-cli"
+              summary_use_case: "Compare an owned service from two ISPs after a routing or DNS change. The hosted service offers a free allowance and additional measurement credits."
+              tag:
+                - "observability"
+              summary_tags: "jsDelivr, Globalping CLI, probes, DNS, traceroute, ping, external measurement, reachability"
+          - name: "iPerf3"
+            project: "full-open-source"
+            description: "ESnet's throughput measurement tool runs controlled tests between a client and a cooperating server and exports the measurements as JSON."
+            homepage_url: "https://software.es.net/iperf/"
+            logo: "iperf3.png"
+            repo_url: "https://github.com/esnet/iperf"
+            extra:
+              documentation_url: "https://software.es.net/iperf/invoking.html"
+              summary_use_case: "Compare pre-change and post-change throughput on an interconnect using the same endpoints, transport and test settings."
+              tag:
+                - "lab"
+              summary_tags: "iPerf3, iperf, ESnet, throughput, performance testing, TCP, UDP, JSON"
+          - name: "Flent"
+            project: "full-open-source"
+            description: "Runs repeatable network performance experiments. Its Realtime Response Under Load test measures round-trip delay while simultaneous upload and download streams load a path."
+            homepage_url: "https://flent.org/"
+            logo: "flent.png"
+            repo_url: "https://github.com/tohojo/flent"
+            extra:
+              documentation_url: "https://flent.org/tests.html"
+              summary_use_case: "Compare queue-management settings against a cooperating lab endpoint and inspect latency alongside throughput."
+              tag:
+                - "lab"
+              summary_tags: "FLExible Network Tester, RRUL, bufferbloat, queue management, latency, load testing"
+          - name: "scamper"
+            project: "full-open-source"
+            description: "CAIDA's path measurement tool schedules experiments such as traceroute and ping and records structured warts output for offline analysis."
+            homepage_url: "https://www.caida.org/catalog/software/scamper/"
+            logo: "caida-scamper.png"
+            extra:
+              documentation_url: "https://www.caida.org/catalog/software/scamper/"
+              summary_use_case: "Collect repeated path observations to a managed set of endpoints from a known vantage point and compare the recorded hops across a routing change."
+              tag:
+                - "collector"
+              summary_tags: "CAIDA scamper, warts, traceroute, path measurement, RTT, reachability"
+
   - name: Security
     subcategories:
       - name: ZTNA
@@ -903,6 +1167,33 @@ categories:
               summary_personas: "Network Engineers, Cybersec Engineers, MSPs, Security Architects"
               docker_url: https://hub.docker.com/u/knocknoc
               youtube_url: https://www.youtube.com/watch?v=yOK0Ro5kvfc
+      - name: Secrets and configuration privacy
+        items:
+          - name: netconan
+            project: full-open-source
+            description: "Netconan (network configuration anonymizer) anonymizes text files that contain sensitive network information."
+            homepage_url: https://github.com/intentionet/netconan
+            logo: netconan.svg
+            repo_url: https://github.com/intentionet/netconan
+            extra:
+              documentation_url: https://github.com/intentionet/netconan#netconan
+              summary_use_case: "Anonymize sensitive network text configuration"
+              tag:
+                - tool
+              summary_tags: "security, confidentiality"
+          - name: "SOPS"
+            project: "full-open-source"
+            description: "Encrypts values in structured files such as YAML and JSON for storage in version control, with keys managed through age or supported key management services."
+            homepage_url: "https://getsops.io/"
+            repo_url: "https://github.com/getsops/sops"
+            logo: "sops.png"
+            extra:
+              documentation_url: "https://getsops.io/docs/"
+              summary_use_case: "Keep encrypted host or group variables next to network inventory and decrypt them for an authorized Ansible run."
+              tag:
+                - "tool"
+              summary_tags: "SOPS, Secrets OPerationS, GitOps, age, KMS, Ansible, inventory, secrets management"
+
   - name: Labbing
     subcategories:
       - name: Network virtualization platforms
@@ -973,6 +1264,18 @@ categories:
               blog_url: https://blog.ipspace.net/
               twitter: https://twitter.com/ioshints
 
+          - name: "Kathará"
+            project: "full-open-source"
+            description: "Builds container-based network labs from topology files describing devices, interfaces and shared collision domains."
+            homepage_url: "https://www.kathara.org/"
+            repo_url: "https://github.com/KatharaFramework/Kathara"
+            logo: "kathara.png"
+            extra:
+              documentation_url: "https://www.kathara.org/man-pages/kathara-lab.conf.5.html"
+              summary_use_case: "Recreate a routing scenario from versioned topology and startup files so another engineer can exercise the same protocol behavior."
+              tag:
+                - "lab"
+              summary_tags: "Kathara, network emulation, topology, routing lab, teaching, containers, collision domains"
       - name: Lab tools
         items:
           - name: NRX
@@ -1007,6 +1310,43 @@ categories:
                 - lab
               summary_tags: "terminal, collaborative, ssh, rust, web, terminal sharing, remote access, multiplayer"
               summary_personas: "Network Engineers, DevOps Engineers, Network Automation Specialists, Lab Engineers"
+
+          - name: "Netopeer2"
+            project: "full-open-source"
+            description: "NETCONF server and client built on libyang, libnetconf2 and sysrepo. A test instance can expose a team’s YANG models to its automation clients."
+            homepage_url: "https://github.com/CESNET/netopeer2"
+            repo_url: "https://github.com/CESNET/netopeer2"
+            logo: "netopeer2.png"
+            extra:
+              documentation_url: "https://github.com/CESNET/netopeer2#readme"
+              summary_use_case: "Load a model into an isolated datastore and exercise ncclient reads and edits against a real NETCONF endpoint."
+              tag:
+                - "lab"
+              summary_tags: "Netopeer2, NETCONF, sysrepo, libnetconf2, libyang, YANG, ncclient, integration testing"
+          - name: "SNMP Simulator"
+            project: "full-open-source"
+            description: "SNMP Simulator (snmpsim) serves recorded SNMP data so a collector can be tested against repeatable device responses. Variation modules can model changing values."
+            homepage_url: "https://docs.lextudio.com/snmpsim/"
+            logo: "snmp-simulator.png"
+            repo_url: "https://github.com/lextudio/snmpsim"
+            extra:
+              documentation_url: "https://docs.lextudio.com/snmpsim/documentation/building-simulation-data"
+              summary_use_case: "Replay a saved switch MIB walk to check polling logic and expected fields after a collector change."
+              tag:
+                - "lab"
+              summary_tags: "snmpsim, SNMP agent, MIB, OID, recorded walk, simulation, polling, test fixture"
+          - name: "DMTF Redfish Mockup Server"
+            project: "full-open-source"
+            description: "Serves a saved Redfish resource tree for developing and testing out-of-band management clients."
+            homepage_url: "https://github.com/DMTF/Redfish-Mockup-Server"
+            repo_url: "https://github.com/DMTF/Redfish-Mockup-Server"
+            logo: "redfish-mockup-server.png"
+            extra:
+              documentation_url: "https://github.com/DMTF/Redfish-Mockup-Server#readme"
+              summary_use_case: "Run a hardware inventory collector against a known SmartNIC fixture in CI. The static resources cover discovery and parsing with limited support for management actions."
+              tag:
+                - "lab"
+              summary_tags: "DMTF, Redfish Mockup Server, Redfish, out-of-band management, BMC, SmartNIC, inventory, mock server, CI"
 
   - name: Automation Tooling
     subcategories:
@@ -1106,6 +1446,23 @@ categories:
               summary_integration: "Ansible, Puppet, Docker, Kubernetes"
               summary_personas: "System Administrators, DevOps Engineers, Network Engineers"
 
+          - name: Nautobot Golden Config
+            project: full-open-source
+            description: "The Golden Config App is a Nautobot App that provides a NetDevOps approach to golden configuration and configuration compliance."
+            homepage_url: "https://docs.nautobot.com/projects/golden-config/en/latest/"
+            logo: icon-NautobotGoldenConfig.png
+            repo_url: "https://github.com/nautobot/nautobot-app-golden-config"
+            extra:
+              documentation_url: "https://docs.nautobot.com/projects/golden-config/en/latest/"
+              github_discussions_url: "https://github.com/nautobot/nautobot-app-golden-config/discussions"
+              summary_use_case: "Provides a NetDevOps approach to Golden Configuration and Configuration Compliance with generation/deployment capabilities to remediate config drift."
+              tag:
+                - executor
+              summary_tags: "network compliance, vendor-neutral, nautobot, config management, reporting"
+              summary_business_use_case: "Provides complete configuration management of network devices and more."
+              summary_integration: "Nautobot"
+              summary_personas: "Network Engineers, DevOps Engineers, IT Leadership, CIO, CISO, CFO, CTO"
+              summary_release_rate: "Regularly updated"
       - name: Workflow DAGs
         items:
           - name: Dagster
@@ -1629,6 +1986,94 @@ categories:
               summary_personas: "DevOps Engineers, Software Developers, System Administrators, API Engineers"
               summary_release_rate: "Stable releases with periodic updates and bug fixes"
               summary_features: "Powerful query language, streaming support, module system, extensive built-in operators, cross-platform support"
+          - name: NATS
+            project: full-open-source
+            description: "NATS is a high-performance, open-source messaging system and connective technology for cloud, on-premise, edge, and IoT systems, supporting publish/subscribe, request/reply, and persistent streaming (JetStream). It is a CNCF graduated project."
+            homepage_url: https://nats.io
+            logo: nats.svg
+            repo_url: https://github.com/nats-io/nats-server
+            extra:
+              accepted: "2026-06-10"
+              documentation_url: https://docs.nats.io
+              summary_use_case: "Message bus and event streaming backbone for event-driven network automation, distributing telemetry, events, and inter-service messages across automation pipelines"
+              tag:
+                - tool
+              summary_tags: "messaging, pub/sub, streaming, jetstream, event-driven, message broker, cncf, go, distributed systems"
+              summary_personas: "Network Engineers, DevOps Engineers, Automation Engineers, Platform Engineers"
+          - name: "DuckDB"
+            project: "full-open-source"
+            description: "Embedded analytical SQL database that reads Parquet, CSV and JSON files directly."
+            homepage_url: "https://duckdb.org/"
+            repo_url: "https://github.com/duckdb/duckdb"
+            logo: "duckdb.png"
+            extra:
+              documentation_url: "https://duckdb.org/docs/2.0/data/parquet/overview.html"
+              summary_use_case: "Join inventory exports with network observations or group SuzieQ BGP records by device, VRF and peer to compare routing snapshots."
+              tag:
+                - "tool"
+              summary_tags: "DuckDB, SQL, Parquet, CSV, JSON, BGP, SuzieQ, network data analysis"
+          - name: "jd"
+            project: "full-open-source"
+            description: "Compares and patches JSON or YAML documents with comparison rules that can be scoped to individual paths."
+            homepage_url: "https://github.com/josephburnett/jd"
+            repo_url: "https://github.com/josephburnett/jd"
+            logo: "jd.png"
+            extra:
+              documentation_url: "https://github.com/josephburnett/jd#pathoptions-targeted-comparison-options"
+              summary_use_case: "Compare pre-change and post-change snapshots. Treat allowed VLANs as a set while preserving the order of ACL rules."
+              tag:
+                - "tool"
+              summary_tags: "jd, JSON diff, YAML diff, semantic diff, ACL order, VLAN, configuration comparison"
+          - name: "jc"
+            project: "full-open-source"
+            description: "Command-line utility and Python library that parse the output of supported commands into structured records."
+            homepage_url: "https://kellyjonbrazil.github.io/jc/"
+            repo_url: "https://github.com/kellyjonbrazil/jc"
+            logo: "jc.png"
+            extra:
+              documentation_url: "https://kellyjonbrazil.github.io/jc/docs/parsers/dig.html"
+              summary_use_case: "Convert saved dig output into JSON and pass DNS record types, addresses and TTLs to jq or Miller for an incident report."
+              tag:
+                - "tool"
+              summary_tags: "jc, JSON, command output, dig, DNS, parsers, jq, CLI"
+          - name: "Miller"
+            project: "full-open-source"
+            description: "Command-line toolkit for selecting, joining, aggregating and converting records in formats including CSV and JSON Lines."
+            homepage_url: "https://miller.readthedocs.io/en/latest/"
+            repo_url: "https://github.com/johnkerl/miller"
+            logo: "miller.png"
+            extra:
+              documentation_url: "https://miller.readthedocs.io/en/latest/10min/"
+              summary_use_case: "Join two circuit exports by circuit ID or turn structured DNS records into a CSV containing each answer and its TTL."
+              tag:
+                - "tool"
+              summary_tags: "Miller, mlr, CSV, JSON Lines, JSONL, joins, inventory, DNS, command line"
+          - name: "VisiData"
+            project: "full-open-source"
+            description: "Interactive terminal spreadsheet for exploring tabular data, joining sheets and summarizing value frequencies."
+            homepage_url: "https://www.visidata.org/"
+            repo_url: "https://github.com/saulpw/visidata"
+            logo: "visidata.png"
+            extra:
+              documentation_url: "https://www.visidata.org/docs/join/"
+              summary_use_case: "Key a carrier circuit list and an inventory export by circuit ID. Join the sheets to find records missing from either source."
+              tag:
+                - "tool"
+              summary_tags: "VisiData, vd, terminal spreadsheet, CSV, circuit inventory, joins, data exploration"
+          - name: "ClickHouse"
+            project: "full-open-source"
+            description: "Column-oriented SQL database for storing and aggregating large event datasets, including collected flow records and packet samples."
+            homepage_url: "https://clickhouse.com/"
+            repo_url: "https://github.com/ClickHouse/ClickHouse"
+            logo: "clickhouse.png"
+            extra:
+              documentation_url: "https://clickhouse.com/docs"
+              summary_use_case: "Store a flow collector’s output and compare traffic by interface or time window. Match the aggregation interval to the questions operators need to answer."
+              tag:
+                - "collector"
+              summary_tags: "ClickHouse, SQL, network flow, telemetry, NetFlow, IPFIX, time series, Akvorado"
+      - name: Configuration and API validation
+        items:
           - name: ansible-lint
             project: full-open-source
             description: "ansible-lint checks Ansible playbooks, roles, and collections for practices and behaviors that could potentially be improved, with auto-fix support and a GitHub Action for CI/CD integration."
@@ -1657,32 +2102,138 @@ categories:
                 - tool
               summary_tags: "yaml, linting, validation, ci/cd, syntax checking, automation, configuration"
               summary_personas: "DevOps Engineers, Network Engineers, Automation Engineers"
-          - name: NATS
-            project: full-open-source
-            description: "NATS is a high-performance, open-source messaging system and connective technology for cloud, on-premise, edge, and IoT systems, supporting publish/subscribe, request/reply, and persistent streaming (JetStream). It is a CNCF graduated project."
-            homepage_url: https://nats.io
-            logo: nats.svg
-            repo_url: https://github.com/nats-io/nats-server
+          - name: "check-jsonschema"
+            project: "full-open-source"
+            description: "Command-line and pre-commit validator for checking YAML or JSON files against a JSON Schema."
+            homepage_url: "https://check-jsonschema.readthedocs.io/en/latest/"
+            repo_url: "https://github.com/python-jsonschema/check-jsonschema"
+            logo: "check-jsonschema.png"
             extra:
-              accepted: "2026-06-10"
-              documentation_url: https://docs.nats.io
-              summary_use_case: "Message bus and event streaming backbone for event-driven network automation, distributing telemetry, events, and inter-service messages across automation pipelines"
+              documentation_url: "https://check-jsonschema.readthedocs.io/en/latest/usage.html"
+              summary_use_case: "Validate a proposed Containerlab topology against the schema for the installed Containerlab release and flag misspelled keys in CI."
               tag:
-                - tool
-              summary_tags: "messaging, pub/sub, streaming, jetstream, event-driven, message broker, cncf, go, distributed systems"
-              summary_personas: "Network Engineers, DevOps Engineers, Automation Engineers, Platform Engineers"
-          - name: netconan
-            project: full-open-source
-            description: "Netconan (network configuration anonymizer) anonymizes text files that contain sensitive network information."
-            homepage_url: https://github.com/intentionet/netconan
-            logo: netconan.svg
-            repo_url: https://github.com/intentionet/netconan
+                - "tool"
+              summary_tags: "check-jsonschema, JSON Schema, YAML, Containerlab, topology, CI, pre-commit, validation"
+          - name: "Hurl"
+            project: "full-open-source"
+            description: "Runs HTTP requests and checks responses using assertions stored in plain-text files."
+            homepage_url: "https://hurl.dev/"
+            repo_url: "https://github.com/Orange-OpenSource/hurl"
+            logo: "hurl.png"
             extra:
-              documentation_url: https://github.com/intentionet/netconan#netconan
-              summary_use_case: "Anonymize sensitive network text configuration"
+              documentation_url: "https://hurl.dev/docs/asserting-response.html"
+              summary_use_case: "Test a network inventory API after a deployment. Check the status code and confirm expected device records appear in the response."
               tag:
-                - tool
-              summary_tags: "security, confidentiality"
+                - "tool"
+              summary_tags: "Hurl, HTTP, REST API, JSONPath, CI, inventory, assertions, integration testing"
+          - name: "CUE"
+            project: "full-open-source"
+            description: "Data constraint language and toolkit for describing schemas and validating structured inputs such as YAML and JSON."
+            homepage_url: "https://cuelang.org/"
+            repo_url: "https://github.com/cue-lang/cue"
+            logo: "cue.png"
+            extra:
+              documentation_url: "https://cuelang.org/docs/reference/command/cue-help-vet/"
+              summary_use_case: "Use cue vet to reject an out-of-range VLAN ID or an incomplete site definition before rendering device configuration."
+              tag:
+                - "tool"
+              summary_tags: "CUE, cue vet, intent validation, schemas, constraints, YAML, JSON, VLAN"
+          - name: "Conftest"
+            project: "full-open-source"
+            description: "Tests structured configuration files against policies written in Rego, the Open Policy Agent policy language."
+            homepage_url: "https://www.conftest.dev/"
+            repo_url: "https://github.com/open-policy-agent/conftest"
+            logo: "conftest.png"
+            extra:
+              documentation_url: "https://www.conftest.dev/"
+              summary_use_case: "Check proposed routing intent in CI. For example, require distinct local and peer ASNs when a site policy identifies a session as eBGP."
+              tag:
+                - "tool"
+              summary_tags: "Conftest, Open Policy Agent, OPA, Rego, routing policy, configuration validation, CI"
+      - name: Provisioning and host networking
+        items:
+          - name: Netos NetOps
+            project: full-open-source
+            description: "Built with Ansible Semaphore, the Netos NetOps project lays the foundation to install and manage NetBox, and other network tools."
+            homepage_url: https://docs.netos.io/books/1-semaphore-netops
+            logo: netos-netops.svg
+            repo_url: https://github.com/netos-networks/netos-netops
+            extra:
+              summary_use_case: "A framework that makes it simple and fast to deploy and manage open-source enterprise networking applications and tools."
+              summary_business_use_case: "Deliver consistent development, test, and production network automation tooling, through automation."
+              summary_integration: "Deploy Ansible, Python, and bash scripts to integrate with any computer system."
+              tag:
+                - orchestration
+              summary_tags: "platform engineering, infrastructure-as-code, DevOps, NetDevOps"
+              summary_personas: "Network Engineers, DevOps Engineers, IT Operations"
+              summary_features: "Deploy, upgrade, backup, restore, and manage NetBox and other networking tools."
+              blog_url: https://netos.io/articles-and-research
+              twitter: https://twitter.com/NetosNetworks
+              documentation_url: https://docs.netos.io/shelves/netos-netops
+              github_discussions_url: https://github.com/netos-networks/netos-fabric/discussions
+              linkedin_url: https://www.linkedin.com/company/netos-networks
+              youtube_url: https://www.youtube.com/@netos-networks
+              slack_url: https://netdev-community.slack.com/archives/C07RC7E803B
+          - name: "Netplan"
+            project: "full-open-source"
+            description: "Defines Linux networking in YAML and renders configuration for systemd-networkd or NetworkManager."
+            homepage_url: "https://netplan.io/"
+            repo_url: "https://github.com/canonical/netplan"
+            logo: "netplan.png"
+            extra:
+              documentation_url: "https://netplan.readthedocs.io/en/stable/netplan-try/"
+              summary_use_case: "Apply a management interface or route change with timed confirmation using netplan try. Verify the resulting configuration after cancellation or timeout."
+              tag:
+                - "executor"
+              summary_tags: "Netplan, Linux, host networking, systemd-networkd, NetworkManager, YAML, interfaces, timed changes"
+          - name: "cloud-init"
+            project: "full-open-source"
+            description: "Initializes Linux instances at first boot, including interface names, addresses and routes through supported network configuration formats."
+            homepage_url: "https://cloud-init.io/"
+            repo_url: "https://github.com/canonical/cloud-init"
+            logo: "cloud-init.png"
+            extra:
+              documentation_url: "https://docs.cloud-init.io/en/latest/reference/network-config-format-v2.html"
+              summary_use_case: "Give a new virtual network appliance or telemetry collector its management address and routes during provisioning."
+              tag:
+                - "executor"
+              summary_tags: "cloud-init, first boot, day zero, Linux, network configuration, provisioning, virtual appliances"
+          - name: "MetalLB"
+            project: "full-open-source"
+            description: "Assigns addresses to Kubernetes LoadBalancer Services and advertises them to the surrounding network using layer 2 or BGP."
+            homepage_url: "https://metallb.io/"
+            repo_url: "https://github.com/metallb/metallb"
+            logo: "metallb.png"
+            extra:
+              documentation_url: "https://metallb.io/configuration/"
+              summary_use_case: "Reserve a pool of service addresses for a bare-metal cluster, then configure L2 advertisements or BGP peers and advertisements for those addresses."
+              tag:
+                - "executor"
+              summary_tags: "MetalLB, Kubernetes, bare metal, service IP, BGP, ARP, NDP, IPAddressPool, LoadBalancer"
+          - name: "Canonical MAAS"
+            project: "oss-with-paid-support"
+            description: "Metal as a Service provisions bare-metal machines and models their fabrics, VLANs, subnets and interface connections."
+            homepage_url: "https://canonical.com/maas"
+            repo_url: "https://github.com/canonical/maas"
+            logo: "canonical-maas.png"
+            extra:
+              documentation_url: "https://canonical.com/maas/docs/latest/explanation/networking/"
+              summary_use_case: "Deploy a rack of servers with management and workload interfaces attached to the intended fabrics and VLANs, using address allocation from the specified subnets."
+              tag:
+                - "orchestration"
+              summary_tags: "MAAS, Metal as a Service, Canonical, bare metal, IPAM, rack provisioning, fabrics, VLANs, subnets"
+          - name: "ONIE"
+            project: "full-open-source"
+            description: "The Open Network Install Environment discovers and launches a network operating system installer on supported bare-metal switches."
+            homepage_url: "https://opencomputeproject.github.io/onie/"
+            repo_url: "https://github.com/opencomputeproject/onie"
+            logo: "onie.png"
+            extra:
+              documentation_url: "https://opencomputeproject.github.io/onie/design-spec/discovery.html"
+              summary_use_case: "Use the documented installer discovery sequence to select a compatible NOS image during day-zero switch provisioning."
+              tag:
+                - "executor"
+              summary_tags: "Open Network Install Environment, OCP, open networking, white-box switch, bare metal, NOS installation, DHCP, day zero"
 
   - name: Terraform Eco-System
     subcategories:
@@ -1913,7 +2464,7 @@ categories:
 
           - name: Nornir
             project: full-open-source
-            description: Nornir is a pure Python automation framework that can be used for network automation tasks. It's designed to be fast, flexible, and easy to extend.
+            description: "Nornir runs Python automation tasks against a device inventory. The nornir-validate plugin compares observed network state with YAML expectations for routing neighbors, interfaces and VLANs."
             homepage_url: https://nornir.readthedocs.io
             logo: nornir.jpg
             repo_url: https://github.com/nornir-automation/nornir
@@ -1925,7 +2476,10 @@ categories:
               summary_integration: "NAPALM, Netmiko, Scrapli, Paramiko"
               tag: 
                 - sdk
-              summary_tags: "network automation, Python, multi-threading, inventory management, plugin system"
+              summary_tags: "network automation, Python, multi-threading, inventory management, plugin system, nornir-validate, state validation"
+              other_links:
+                - name: nornir-validate workflows and examples
+                  url: https://github.com/sjhloco/nornir-validate
               summary_personas: "Network Engineers, DevOps Engineers, Network Automation Specialists"
               summary_release_rate: "Yearly releases"
               blog_url: https://nornir.tech/nornir/
@@ -2058,7 +2612,7 @@ categories:
             description: ncclient is a Python library that facilitates client-side scripting and application development around the NETCONF protocol.
             homepage_url: https://ncclient.readthedocs.io/en/latest/
             logo: ncclient.webp
-            repo_url: https://github.com/networktocode/netutils
+            repo_url: https://github.com/ncclient/ncclient
             extra:
               documentation_url: https://ncclient.readthedocs.io/en/latest/
               summary_use_case: "NETCONF client to interact with network devices with NETCONF RPCs"
@@ -2086,7 +2640,7 @@ categories:
           - name: ncdiff
             project: full-open-source
             description: Extended ncclient NETCONF client with diff capabilities.
-            homepage_url: https://diffsync.readthedocs.io/en/latest/index.html
+            homepage_url: https://github.com/CiscoTestAutomation/ncdiff
             logo: ncdiff.png
             repo_url: https://github.com/CiscoTestAutomation/ncdiff/
             extra:
@@ -2260,6 +2814,31 @@ categories:
               summary_personas: "Network Engineers, Network Automation Engineers"
               summary_features: "Multi-platforms support, simplified API operations, configuration management"
 
+          - name: "netaddr"
+            project: "full-open-source"
+            description: "Python library for working with IPv4 and IPv6 addresses, networks, ranges and sets."
+            homepage_url: "https://netaddr.readthedocs.io/en/latest/"
+            repo_url: "https://github.com/netaddr/netaddr"
+            logo: "netaddr.png"
+            extra:
+              documentation_url: "https://netaddr.readthedocs.io/en/latest/tutorial_03.html"
+              summary_use_case: "Subtract allocated prefixes from an address pool or check for overlap before generating DHCP reservations and routing policy."
+              tag:
+                - "sdk"
+              summary_tags: "netaddr, IPSet, CIDR, IPv4, IPv6, IPAM, IP arithmetic, Python"
+          - name: "Yangson"
+            project: "full-open-source"
+            description: "Python library for working with YANG-modeled data and validating JSON instance documents against a loaded model set."
+            homepage_url: "https://yangson.labs.nic.cz/"
+            repo_url: "https://github.com/CZ-NIC/yangson"
+            logo: "yangson.png"
+            extra:
+              documentation_url: "https://yangson.labs.nic.cz/quickstart.html"
+              summary_use_case: "Check a proposed device API payload for invalid types or broken references using the YANG modules implemented by the device."
+              tag:
+                - "sdk"
+              summary_tags: "Yangson, YANG, RFC 7951, JSON, instance validation, Python, device API"
+
   - name: GoLang Eco-System
     subcategories:
       - name: Network Programmability Frameworks
@@ -2297,21 +2876,6 @@ categories:
                 - sdk
               summary_tags: "network automation, SSH, NETCONF"
               summary_personas: "Network Engineers, DevOps Engineers, Network Automation Specialists"
-
-          - name: gNMIc
-            project: full-open-source
-            description: gNMIc is a gNMI-focused software suite that provides a CLI client, a Go API for gNMI and a streaming telemetry collector implementation.
-            homepage_url: https://gnmic.openconfig.net/
-            logo: gnmic.svg
-            repo_url: https://github.com/openconfig/gnmic
-            extra:
-              documentation_url: https://gnmic.openconfig.net/
-              summary_use_case: "gNMI-based network device management, telemetry collection"
-              tag: 
-                - sdk
-              summary_tags: "gNMI, network automation, telemetry, Go"
-              summary_personas: "Network Engineers, SREs, Network Automation Specialists"
-              summary_features: "gNMI client, telemetry collection, configuration management"
 
           - name: ygot
             project: full-open-source
@@ -2395,23 +2959,18 @@ categories:
               linkedin_url: https://www.linkedin.com/company/netos-networks
               youtube_url: https://www.youtube.com/@netos-networks
 
-          - name: Nautobot Golden Config
-            project: full-open-source
-            description: "The Golden Config App is a Nautobot App that provides a NetDevOps approach to golden configuration and configuration compliance."
-            homepage_url: "https://docs.nautobot.com/projects/golden-config/en/latest/"
-            logo: icon-NautobotGoldenConfig.png
-            repo_url: "https://github.com/nautobot/nautobot-app-golden-config"
+          - name: "Datasette"
+            project: "full-open-source"
+            description: "Publishes SQLite data as a browsable web application and JSON API with filtering and SQL queries."
+            homepage_url: "https://datasette.io/"
+            repo_url: "https://github.com/simonw/datasette"
+            logo: "datasette.png"
             extra:
-              documentation_url: "https://docs.nautobot.com/projects/golden-config/en/latest/"
-              github_discussions_url: "https://github.com/nautobot/nautobot-app-golden-config/discussions"
-              summary_use_case: "Provides a NetDevOps approach to Golden Configuration and Configuration Compliance with generation/deployment capabilities to remediate config drift."
-              tag: 
-                - executor
-              summary_tags: "network compliance, vendor-neutral, nautobot, config management, reporting"
-              summary_business_use_case: "Provides complete configuration management of network devices and more."
-              summary_integration: "Nautobot"
-              summary_personas: "Network Engineers, DevOps Engineers, IT Leadership, CIO, CISO, CFO, CTO"
-              summary_release_rate: "Regularly updated"
+              documentation_url: "https://docs.datasette.io/en/stable/json_api.html"
+              summary_use_case: "Share a read-only snapshot of circuit ownership or a device inventory so the operations team can filter it in a browser or query it over HTTP."
+              tag:
+                - "presentation"
+              summary_tags: "Datasette, SQLite, JSON API, reporting, inventory, snapshots, SQL"
 
   - name: AI Ecosystem
     subcategories:

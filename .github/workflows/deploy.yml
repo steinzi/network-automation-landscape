@@ -45,8 +45,8 @@ jobs:
         # Required by landscape to the build using github data, and I can't have env vars that start with GITHUB_....
           GITHUB_TOKENS: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Build research pages
-        run: sh scripts/build-research.sh /tmp/landscape
+      - name: Build field guides and preserve card links
+        run: sh scripts/build-site-extras.sh /tmp/landscape
 
       - name: Commit built landscape to build branch
         run: |
