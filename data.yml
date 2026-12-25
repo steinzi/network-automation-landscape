@@ -3046,6 +3046,18 @@ categories:
                 - tool
               summary_tags: "AI agent, network operations, MCP, pyATS, ANTA, Batfish, SuzieQ, validation, troubleshooting"
 
+          - name: Netsentio
+            project: enterprise
+            description: "Desktop AI network assistant from QuantamQ. It uses a configured model and device connections to investigate incidents across vendors and present proposed changes for review."
+            homepage_url: https://netsentio.com/
+            logo: netsentio.png
+            extra:
+              documentation_url: https://netsentio.com/platform
+              summary_use_case: "Choose the affected site and devices, compare firewall or VM evidence in chat, and check the original symptom after an approved change. Available actions depend on the connector and device permissions."
+              tag:
+                - tool
+              summary_tags: "network operations, troubleshooting, change review, device inventory"
+
       - name: MCP and agent gateways
         items:
           - name: agentgateway
